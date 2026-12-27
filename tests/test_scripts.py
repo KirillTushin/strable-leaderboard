@@ -11,7 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site_data  # noqa: E402
-from build_site_data import (PER_FOLD, build, flags_problems, missing_problems, note_problems,  # noqa: E402
+from build_site_data import (PER_FOLD, build, flags_problems, long_table, missing_problems, note_problems,  # noqa: E402
                              notes_problems, overlap_problems, parquet_problems, per_fold_problems, problems, read_flags)
 from import_paper_results import convert  # noqa: E402
 from strable_leaderboard.encoders import NAMES  # noqa: E402
@@ -94,6 +94,18 @@ def test_build_site_data(tmp_path):
     assert "results_per_fold.csv does not match results_per_fold.parquet: rebuild both" in per_fold_problems(data, tmp_path / "results_per_fold.parquet")
 
 
+def test_partial_runs_are_left_out_of_the_pareto_front():
+    """As on the page by default: a view with missing fold rows is never on the front; a complete view counts."""
+    base = {"enc": "Tf-Idf", "lrn": "X", "kind": "modular", "variant": "default"}
+    data = {"version": "v0.1.0", "built": "2026-12-27", "pipelines": [
+        {**base, "id": "slow", "both": [0.7, 2.0, 324, 324, 0.7], "reg": None, "clf": [0.7, 2.0, 96, 96, 0.7]},
+        {**base, "id": "fast", "both": [0.8, 1.0, 320, 324, 0.8], "reg": None, "clf": [0.8, 1.0, 96, 96, 0.8],
+         "missing": {"both": {"oom": 4}}}]}
+    front = long_table(data).set_index(["id", "view"])["pareto_front"]
+    assert front[("slow", "both")] and not front[("fast", "both")]  # fast is partial in both
+    assert front[("fast", "clf")] and not front[("slow", "clf")]  # fast has all 96 classification folds
+
+
 def test_build_site_data_partial(tmp_path):
     results, partial = _partial_board(tmp_path)
     data = build(results, tmp_path / "results.json")
@@ -104,7 +116,7 @@ def test_build_site_data_partial(tmp_path):
     t = data["pipelines"][1]
     t["missing"]["both"] = {"oom": 3}  # 4 folds without a result, 3 with a reason
     assert problems(data) == ["tfidf+ridge:tuned both: 4 folds without a result, 3 with a reason in partial.json "
-                              "(out of GPU memory, over the 7-day time limit, not finished yet): they must be equal"]
+                              "(out of GPU memory, over the cluster's time limit, not finished yet): they must be equal"]
     for bad in [{"both": {"other": 4}}, {"both": {"oom": 0}}, {"both": {"oom": "3"}}, ["oom"]]:
         t["missing"] = bad
         assert any("missing must map views" in m for m in problems(data)), bad

@@ -56,7 +56,7 @@ def test_missing_folds_need_a_reason(tmp_path):
     oom = {"tfidf+ridge": {"oom": {"r1": [2]}, "time_limit": {"c1": [2]}}}
     problems, coverage = check(path, MANIFEST, partial=oom)
     assert problems == []
-    assert any(line.endswith("both            4/6 folds, missing: 1 out of GPU memory, 1 over the 7-day time limit")
+    assert any(line.endswith("both            4/6 folds, missing: 1 out of GPU memory, 1 over the cluster's time limit")
                for line in coverage)
     assert any(line.endswith("regression      2/3 folds, missing: 1 out of GPU memory") for line in coverage)
     running = {"tfidf+ridge": {"oom": {"r1": [2]}, "not_finished": {"c1": [2]}}}

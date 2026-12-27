@@ -25,7 +25,7 @@ computes the ranking and the Pareto front from this file.
 Partial runs: a pipeline whose view has fewer fold rows than expected is published only when
 site/partial.json, next to the JSON (``{"<pipeline id>": {"<reason>": {"<table>": [<outer folds>]}}}``, set by
 the maintainer), gives the reason of every missing fold: ``oom`` (out of GPU memory on the board's largest GPU),
-``time_limit`` (over the 7-day time limit) or ``not_finished`` (still running when the results are published; the
+``time_limit`` (over the cluster's time limit) or ``not_finished`` (still running when the results are published; the
 next results release updates it). The pipeline then gets ``"missing"``, per view with missing folds,
 ``{"<reason>": <fold rows>}``, which the page shows with a "partial" tag, its share of fold rows and these
 reasons, and the Parquet file a ``missing_<reason>`` column per reason. ``--check`` refuses a view with fewer than
@@ -84,10 +84,10 @@ COLUMNS = {
     "median_time_per_1k_s": "median over the same fold rows of the total run time (encoding, training, prediction) in s per 1,000 samples",
     "fold_rows": "fold rows present; fewer than fold_rows_expected means a partial run, the missing_* columns say why",
     "missing_oom": "fold rows without a result because the pipeline ran out of GPU memory on the board's largest GPU",
-    "missing_time_limit": "fold rows without a result because the run went over the 7-day time limit",
+    "missing_time_limit": "fold rows without a result because the run went over the cluster's time limit",
     "missing_not_finished": "fold rows without a result yet: their run had not finished when this version was built",
-    "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view; API models are "
-                    "left out and never on it",
+    "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view; API models and "
+                    "partial runs (fold_rows below fold_rows_expected in the view) are left out and never on it",
     "overlap": "true when the maintainer marked the pre-training data of the model, or of the encoder, as possibly "
                "overlapping STRABLE's tables (the page's ∩ mark; results.json links the evidence)",
     "note": "the maintainer's note on the pipeline, e.g. a detail of how it was run; empty when none",
@@ -313,12 +313,14 @@ def build(results_dir: Path, out: Path = ROOT / "site" / "results.json", models=
 def long_table(data: dict) -> pd.DataFrame:
     """All views in long format: one row per pipeline and view, with its place on the Pareto front.
 
-    The front leaves out the API models, as on the page: their time comes from their provider's hardware, unknown here."""
+    The front leaves out, as the page does by default, the API models (their time comes from their provider's hardware,
+    unknown here) and the partial runs of the view (fewer fold rows than expected: their score leaves folds out)."""
     rows = []
     for view in VIEW_KEYS.values():
         have = [p for p in data["pipelines"] if p.get(view)]
         board = pd.DataFrame([{"id": p["id"], "score": p[view][0], "total_per_1k": p[view][1]} for p in have
-                              if p[view][1] is not None and not p.get("api")], columns=["id", "score", "total_per_1k"]).set_index("id")
+                              if p[view][1] is not None and not p.get("api") and p[view][2] == p[view][3]],
+                             columns=["id", "score", "total_per_1k"]).set_index("id")
         front = set(pareto_front(board))
         for p in have:
             score, time, n, expected, mean = p[view]

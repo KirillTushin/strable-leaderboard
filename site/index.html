@@ -565,8 +565,9 @@ a.linkbtn { display: inline-flex; align-items: center; text-decoration: none; }
         <div class="ctl" id="ctl-partial" hidden>
           <span class="cap" id="partial-lbl">Partial runs</span>
           <div class="seg" role="group" aria-labelledby="partial-lbl">
-            <button type="button" id="partial-show" data-partial="show" aria-pressed="true" title="Pipelines with some folds without a result are in the table, the plot and the Pareto Front, scored over the folds completed">Show</button>
-            <button type="button" id="partial-hide" data-partial="hide" aria-pressed="false" title="Pipelines with some folds without a result are left out of the table and the plot">Hide</button>
+            <button type="button" id="partial-show" data-partial="show" aria-pressed="true" title="Partial runs are in the table and the plot; the Pareto Front is computed without them">Not in ★ Pareto</button>
+            <button type="button" id="partial-pareto" data-partial="pareto" aria-pressed="false" title="Partial runs are in the table and the plot, and can be on the Pareto Front">In ★ Pareto</button>
+            <button type="button" id="partial-hide" data-partial="hide" aria-pressed="false" title="Partial runs are left out of the table and the plot">Hide</button>
           </div>
         </div>
       </div>
@@ -736,8 +737,8 @@ const README = 'https://github.com/gblayer/strable-leaderboard#submit-a-model'; 
 const OVERLAP_NAME = 'possible pre-training overlap';
 const OVERLAP_TIP = "Possible overlap between this model's pre-training data and STRABLE tables.";
 const API_NAME = 'API model';
-const REASONS = { oom: 'out of GPU memory', time_limit: 'over the 7-day time limit', not_finished: 'not finished yet' };  // why a partial run lacks folds
-const PARTIAL_TIP = 'Pipelines with some folds without a result: out of GPU memory on the largest GPU, over the 7-day time limit, or not finished yet.';
+const REASONS = { oom: 'out of GPU memory', time_limit: 'over the cluster\'s time limit', not_finished: 'not finished yet' };  // why a partial run lacks folds
+const PARTIAL_TIP = 'Pipelines with some folds without a result: out of GPU memory on the largest GPU, over the cluster\'s time limit, or not finished yet.';
 const API_TIP = "Runs on the provider's servers, not verified";
 const API_PROVIDER = { 'ChakraTab (medium)': 'YHat Labs', 'TabPFN-4': 'Prior Labs', 'TabPFN-4-Plus': 'Prior Labs' };  // the name shown after "the provider" in the time's text
 const API_NOTE = { 'ChakraTab (medium)': 'ChakraTab: YHat-reported time + encoding', 'TabPFN-4': 'TabPFN-4: Prior Labs-reported time + encoding', 'TabPFN-4-Plus': 'TabPFN-4-Plus: Prior Labs-reported time' };  // under the table, for the models listed with their provider's time
@@ -761,7 +762,7 @@ function viewLabels() {
   return { metric: t.metric, colSub: t.colSub + w, axis: W + ' ' + t.axis, sub: W + ' ' + t.over + TIME_SUB };
 }
 const TIME_AXIS = 'Total run time per 1K samples (s), log scale';
-const state = { colour: 'default', task: 'both', score: 'median', sort: 'pareto', enc: null, lrn: null, hw: null, overlap: 'show', api: 'show', partial: 'show', hot: null, hl: null };  // hl: null or { f: 'enc' or 'lrn', name }, the encoder or learner highlighted on the plot; colour: the plot's points, default (on or off the Pareto Front) or by encoder family; score: median or mean; enc, lrn, hw: null (all) or the Set of entries shown; overlap, api, partial: show or hide the models marked ∩, API, the partial runs; api is also pareto: shown, and in the Pareto Front
+const state = { colour: 'default', task: 'both', score: 'median', sort: 'pareto', enc: null, lrn: null, hw: null, overlap: 'show', api: 'show', partial: 'show', hot: null, hl: null };  // hl: null or { f: 'enc' or 'lrn', name }, the encoder or learner highlighted on the plot; colour: the plot's points, default (on or off the Pareto Front) or by encoder family; score: median or mean; enc, lrn, hw: null (all) or the Set of entries shown; overlap, api, partial: show or hide the models marked ∩, API, the partial runs; api and partial are also pareto: shown, and in the Pareto Front
 /* The encoder type of a pipeline, as in the paper's figure: fitted on the table (TargetEncoder, Tf-Idf),
    pre-trained (every language model, FastText, TILE, Tarte), or none, end-to-end. */
 const FITTED = new Set(['Tf-Idf', 'TargetEncoder']);
@@ -775,8 +776,8 @@ const sv = (tag, attrs) => { const n = document.createElementNS(SVGNS, tag); for
 
 /* One row per pipeline for the chosen task: median (or mean) score and median total run time per 1K samples.
    A pipeline without results for that task is left out, and so is one marked ∩ (API) when the
-   Overlap (API) switch says Hide. A pipeline with fewer fold rows than the task has is a partial run, tagged partial,
-   and left out when the Partial runs switch says Hide; folds: [fold rows with a result, fold rows of the task];
+   Overlap (API) switch says Hide. A pipeline with fewer fold rows than the task has is a partial run in that task, tagged
+   partial, and left out when the Partial runs switch says Hide; folds: [fold rows with a result, fold rows of the task];
    missing: {reason: fold rows} of the others. */
 const num = (v) => (v == null || Number.isNaN(v) ? NaN : v);
 const isUrl = (u) => typeof u === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(u);
@@ -788,6 +789,7 @@ const apiInFront = () => state.api === 'pareto' && anyApi();
 const isPartial = (v) => !!v && v.length > 3 && v[2] < v[3];
 const anyPartial = () => DATA.some((d) => ['both', 'reg', 'clf'].some((k) => isPartial(d[k])));
 const hidingPartial = () => state.partial === 'hide' && anyPartial();
+const partialInFront = () => state.partial === 'pareto' && anyPartial();
 const encOf = (d) => (d.kind === 'e2e' ? E2E : d.enc);
 /* The Compute entry of a pipeline: the GPUs its rows ran on, short (NVIDIA A100-PCIE-40GB: A100) and
    joined with + when there are several; an encoder and its learners on other GPU types keep their roles, in
@@ -820,9 +822,10 @@ function items(task) {
   return rows;
 }
 /* The Pareto Front, without the API models (their time comes from their provider's hardware, unknown here)
-   unless the API switch says In Pareto. */
+   unless the API switch says In Pareto, and without the partial runs of the task (their score leaves folds out)
+   unless the Partial runs switch says In Pareto. */
 function paretoSet(list) {
-  const byTime = list.filter((d) => (!d.api || apiInFront()) && !Number.isNaN(d.t)).sort((a, b) => a.t - b.t || b.s - a.s);
+  const byTime = list.filter((d) => (!d.api || apiInFront()) && (!d.incomplete || partialInFront()) && !Number.isNaN(d.t)).sort((a, b) => a.t - b.t || b.s - a.s);
   const ids = new Set(); let best = -Infinity;
   for (const it of byTime) { if (it.s > best + 1e-12) { ids.add(it.id); best = it.s; } }
   return ids;
@@ -842,9 +845,10 @@ const fmtT = (t) => fmtN(t) + ' s';
 const TAGS = [['e2e', 'end-to-end', (d) => d.kind === 'e2e'], ['tuned', 'tuned', (d) => d.tuned], ['partial', 'partial', (d) => d.incomplete]];
 const tagsOf = (d) => TAGS.filter((t) => t[2](d));
 /* A partial run's share of folds completed, rounded down (323 of 324 is 99%, never 100%), and why the others are
-   missing, e.g. "96% of the folds completed. Missing: 6 out of GPU memory, 1 over the 7-day time limit, 6 not finished yet." */
+   missing, e.g. "96% of the folds completed. Missing: 6 out of GPU memory, 1 over the cluster's time limit, 6 not finished yet." */
 const partialText = (d) => Math.floor((100 * d.folds[0]) / d.folds[1]) + '% of the folds completed.' + (!d.missing ? '' :
   ' Missing: ' + Object.keys(REASONS).filter((r) => d.missing[r] > 0).map((r) => d.missing[r] + ' ' + REASONS[r]).join(', ') + '.');
+const partialTip = (d) => partialText(d) + (partialInFront() ? '' : ' Not part of the Pareto Front.');
 const tagEl = (cls, name) => el('span', 'tag ' + cls, name.toUpperCase());
 
 /* ∩, right after the name of a pipeline whose model may have seen STRABLE tables in pre-training, and
@@ -945,7 +949,7 @@ function renderTable(list, front, rows) {
     if (d.note) p.appendChild(noteMark(d));
     for (const [cls, name] of tagsOf(d)) {
       const t = p.appendChild(tagEl(cls, name));
-      if (cls === 'partial') t.title = partialText(d);
+      if (cls === 'partial') t.title = partialTip(d);
     }
     p.appendChild(el('span', 'leader'));
     if (front.has(d.id)) p.appendChild(starSvg());
@@ -1127,7 +1131,7 @@ function showTip(id) {
   tip.appendChild(el('div', g.d.apiTimeReported ? 'wrap' : null, timeText(g.d)));
   if (g.d.api) tip.appendChild(el('div', 'wrap', apiTip(g.d)));
   if (g.d.note) tip.appendChild(el('div', 'wrap', g.d.note));
-  if (g.d.incomplete) tip.appendChild(el('div', 'wrap', 'Partial run: ' + partialText(g.d)));
+  if (g.d.incomplete) tip.appendChild(el('div', 'wrap', 'Partial run: ' + partialTip(g.d)));
   tip.appendChild(el('div', 'muted', (g.d.kind === 'e2e' ? 'End-to-end' : 'Modular') + (g.d.api ? '' : ' · ' + hwText(g.d)) + (g.on ? ' · ★ Pareto Front' : ' · not on the Pareto Front')));
   tip.hidden = false;
   const svg = $('plot').querySelector('svg'); const k = svg.getBoundingClientRect().width / plotGeom.W;
@@ -1267,12 +1271,13 @@ function render() {
   $('ctl-overlap').title = OVERLAP_TIP;
   ['show', 'pareto', 'hide'].forEach((k) => $('api-' + k).setAttribute('aria-pressed', String(state.api === k)));
   $('ctl-api').hidden = !anyApi();  // no switch while the board has no API model
-  ['show', 'hide'].forEach((k) => $('partial-' + k).setAttribute('aria-pressed', String(state.partial === k)));
+  ['show', 'pareto', 'hide'].forEach((k) => $('partial-' + k).setAttribute('aria-pressed', String(state.partial === k)));
   $('ctl-partial').hidden = !anyPartial();  // no switch while every pipeline has all its folds
   $('ctl-partial').title = PARTIAL_TIP;
   $('legend-api').hidden = !list.some((d) => d.api);
   const apiNotes = Object.keys(API_NOTE).filter((lrn) => list.some((d) => d.apiTimeReported && d.lrn === lrn)).map((lrn) => API_NOTE[lrn]);
   if (list.some((d) => d.api)) apiNotes.push(apiInFront() ? 'Pareto Front computed with the API models' : 'API models are not part of the Pareto Front');
+  if (list.some((d) => d.incomplete)) apiNotes.push(partialInFront() ? 'Pareto Front computed with the partial runs' : 'Partial runs are not part of the Pareto Front');
   $('api-note-text').textContent = apiNotes.join(' · ');
   $('api-note').hidden = !apiNotes.length;
   $('dl-view').textContent = viewName() + ', ' + SORT_NAMES[state.sort];
@@ -1370,12 +1375,12 @@ $('cite-modal').addEventListener('keydown', (ev) => {
 /* ---------- downloads: the plot and the ranking of the current view ---------- */
 const VIEW_NAMES = { both: 'Both (R² & AUC)', reg: 'Regression (R²)', clf: 'Classification (AUC)' };
 const SORT_NAMES = { pareto: 'Pareto Front first', score: 'by score', time: 'by time' };
-const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', Pareto Front computed with the API models' : '') + (hidingPartial() ? ', partial runs hidden' : '');
+const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', Pareto Front computed with the API models' : '') + (hidingPartial() ? ', partial runs hidden' : partialInFront() ? ', Pareto Front computed with the partial runs' : '');
 const COLUMNS = {
   rank: 'position in the current order',
   pipeline: 'encoder + learner, or the learner alone for end-to-end pipelines',
   variant: 'default configuration, or tuned',
-  tags: 'end-to-end, tuned, partial (some folds without a result, out of GPU memory, over the 7-day time limit or not finished yet, with the share of folds completed and the reasons: its score and time are computed over the folds completed only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
+  tags: 'end-to-end, tuned, partial (some folds without a result, out of GPU memory, over the cluster\'s time limit or not finished yet, with the share of folds completed and the reasons: its score and time are computed over the folds completed only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
   median_score: { both: 'median over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification), as in the paper\'s Figure 4a',
     reg: 'median R² over the 76 regression tables x 3 outer folds (fewer for a partial run)', clf: 'median ROC-AUC over the 32 classification tables x 3 outer folds (fewer for a partial run)' },
   mean_score: { both: 'mean over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification); a fold where a pipeline fails (R² far below 0) pulls it down',
@@ -1400,7 +1405,7 @@ function loadLib(name) {
   }));
 }
 const PLOT_KINDS = ['svg', 'png', 'jpeg', 'pdf'];  // the plot follows the Task, Score, Encoders, Learners, Compute, Overlap, API and Partial runs only, the ranking also the Sort
-const viewKey = (plot) => state.task + (state.score === 'mean' ? '-mean' : '') + (state.enc ? '-enc-' + filterKey('enc') : '') + (state.lrn ? '-lrn-' + filterKey('lrn') : '') + (state.hw ? '-compute-' + filterKey('hw') : '') + (plot || state.sort === 'pareto' ? '' : '-by-' + state.sort) + (hidingOverlap() ? '-no-overlap' : '') + (hidingApi() ? '-no-api' : apiInFront() ? '-api-pareto' : '') + (hidingPartial() ? '-no-partial' : '') + (plot && state.hl ? '-highlight-' + slug(state.hl.name) : '');
+const viewKey = (plot) => state.task + (state.score === 'mean' ? '-mean' : '') + (state.enc ? '-enc-' + filterKey('enc') : '') + (state.lrn ? '-lrn-' + filterKey('lrn') : '') + (state.hw ? '-compute-' + filterKey('hw') : '') + (plot || state.sort === 'pareto' ? '' : '-by-' + state.sort) + (hidingOverlap() ? '-no-overlap' : '') + (hidingApi() ? '-no-api' : apiInFront() ? '-api-pareto' : '') + (hidingPartial() ? '-no-partial' : partialInFront() ? '-partial-pareto' : '') + (plot && state.hl ? '-highlight-' + slug(state.hl.name) : '');
 const fileName = (ext, plot, tag = '') => 'strable-leaderboard_' + VERSION + '_' + BUILT + '_' + viewKey(plot) + tag + '.' + ext;
 function saveFile(name, blob) {
   const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -1417,7 +1422,7 @@ function exportRows() {
     pareto_front: front.has(d.id) ? 'yes' : 'no', note: d.note || '' }));
 }
 function exportMeta() {
-  const key = state.score + '_score', columns = Object.assign({}, COLUMNS, { [key]: COLUMNS[key][state.task], pareto_front: COLUMNS.pareto_front + (apiInFront() ? ', API models included' : ', API models left out') });
+  const key = state.score + '_score', columns = Object.assign({}, COLUMNS, { [key]: COLUMNS[key][state.task], pareto_front: COLUMNS.pareto_front + (apiInFront() ? ', API models included' : ', API models left out') + (partialInFront() ? ', partial runs included' : ', partial runs left out') });
   delete columns[key === 'mean_score' ? 'median_score' : 'mean_score'];
   return { board: 'STRABLE leaderboard', version: VERSION, date: BUILT, view: viewName() + ', ' + SORT_NAMES[state.sort],
     url: SITE, columns: columns, citation: BIB };
@@ -1598,7 +1603,7 @@ const TOUR = [
   { sel: '#ctl-api', block: 'center',
     text: "API. A small teal API pill, and a round marker on the plot, mark models that run on their provider's servers: this leaderboard is a third party, and their time is the one the provider reports, not verified here, plus this leaderboard's encoding time. Not in Pareto, the default, lists and plots them but computes the Pareto Front without them; In Pareto computes it with them; Hide leaves them out of the table and the plot." },
   { sel: '#ctl-partial', block: 'center',
-    text: 'Partial runs. A PARTIAL tag marks pipelines with some folds without a result, because they ran out of GPU memory on the largest GPU, went over the 7-day time limit, or have not finished yet; their score and time are computed over the folds completed. Show, the default, keeps them; Hide leaves them out of the table and the plot, and the Pareto Front is drawn again without them.' },
+    text: 'Partial runs. A PARTIAL tag marks pipelines with some folds without a result, because they ran out of GPU memory on the largest GPU, went over the cluster\'s time limit, or have not finished yet; their score and time are computed over the folds completed. Not in Pareto, the default, lists and plots them but computes the Pareto Front without them; In Pareto computes it with them; Hide leaves them out of the table and the plot.' },
   { sel: '#tbl-card', block: 'center', hot: 'contexttab',
     text: 'The table holds every pipeline ever run: scroll inside it. Tags mark end-to-end, tuned and partial rows (some folds without a result; hover PARTIAL for the share of folds completed and why the others are missing), ∩ marks models whose pre-training may overlap STRABLE, API those that run on their provider\'s servers, a star marks the Pareto Front, and hovering a row lights its point in the plot.' },
   { sel: '#plot-card', block: 'center', hot: 'tfidf+tabpfn-2.5',
@@ -1701,6 +1706,7 @@ document.addEventListener('keydown', (e) => {
   if (toks.indexOf('no-api') >= 0) state.api = 'hide';
   if (toks.indexOf('api-pareto') >= 0) state.api = 'pareto';
   if (toks.indexOf('no-partial') >= 0) state.partial = 'hide';
+  if (toks.indexOf('partial-pareto') >= 0) state.partial = 'pareto';
   refresh(false);
   if (toks.indexOf('demo') >= 0) { hintSeen(); setTimeout(startTour, 600); }
   else { let seen = false; try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) {} $('demo-hint').hidden = seen; }
