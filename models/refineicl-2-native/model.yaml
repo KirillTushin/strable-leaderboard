@@ -1,0 +1,18 @@
+name: RefineICL-2 (native)
+version: "2.0.0rc3"
+end_to_end: false
+tasks: [regression, binary, multiclass]
+variant: default  # the package's defaults, except thinking=False, the maintainer's choice (see model.py)
+hardware: gpu
+
+package: "refineicl @ git+https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2@4794be330fa7b2c8b76c6100ffdc87688f8af3f2"  # not on PyPI: the code at one commit of its Hugging Face repository
+checkpoint:
+  repo: inclusionAI/LingSante-Pulse-RefineICL-2
+  revision: 4794be330fa7b2c8b76c6100ffdc87688f8af3f2
+  files: [weights/classification/config.json, weights/classification/model.safetensors,
+          weights/regression/config.json, weights/regression/model.safetensors]
+licence: MIT + NO CLAUDE (MITNC-1.0)
+pretraining_data: not disclosed
+
+code: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2
+paper: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/4794be330fa7b2c8b76c6100ffdc87688f8af3f2/refineicl-2-technical-report.pdf
