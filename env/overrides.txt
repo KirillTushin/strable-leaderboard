@@ -1,0 +1,7 @@
+# Versions that replace every package's declared bound on that package when locking (uv --overrides).
+# Each line is the maintainer's decision, with its reason; a line here also needs its pin in requirements.in.
+#
+# refineicl 2.0.0rc3 (RefineICL-2) declares torch>=2.10,<2.13 and scipy>=1.17.1;
+# its smoke test and timing runs pass on the shared environment's torch 2.13.0 and scipy 1.16.3.
+torch==2.13.0
+scipy==1.16.3
