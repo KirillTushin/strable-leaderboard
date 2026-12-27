@@ -30,7 +30,7 @@ A model with `hardware: api` (docs/automation.md, section 4, API models) needs i
 
 ## A new package in the shared environment
 
-A merged pull request that adds a line to `env/requirements.in`: run `bash scripts/lock_env.sh` (the paper's full environment, `env/paper-freeze.txt`, as constraints, so no existing version moves; a pin changed in `env/requirements.in` overrides it), commit the new `env/requirements.txt`, then `python scripts/prepare.py` rebuilds `cache/env`. Until then `prepare.py` stops on the model. Another version of a package already there is the maintainer's decision alone: it moves the whole board.
+A merged pull request that adds a line to `env/requirements.in`: run `bash scripts/lock_env.sh` (the paper's full environment, `env/paper-freeze.txt`, as constraints, so no existing version moves; a pin changed in `env/requirements.in` overrides it; a package whose declared bounds exclude a shared version gets a line in `env/overrides.txt`, with the reason, only once it runs on that version), commit the new `env/requirements.txt`, then `python scripts/prepare.py` rebuilds `cache/env`. Until then `prepare.py` stops on the model. Another version of a package already there is the maintainer's decision alone: it moves the whole board.
 
 ## Setup, once
 

@@ -16,6 +16,7 @@ autogluon-core==1.6.3
 autogluon-features==1.6.3
 autogluon-tabular==1.6.3
 backoff==2.2.1
+boosticl @ git+https://github.com/Ofirlin/BoostICL@bbb6912e14027a5320ffb9bcfcaee63a84abac5a
 boto3==1.43.118
 botocore==1.43.118
 catboost==1.2.8
@@ -112,6 +113,7 @@ pytorch-lightning==2.6.0
 pytz==2025.2
 pyvinecopulib==1.0.1
 pyyaml==6.0.3
+refineicl @ git+https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2@4794be330fa7b2c8b76c6100ffdc87688f8af3f2
 regex==2025.11.3
 requests==2.32.5
 rich==15.0.0
@@ -138,6 +140,7 @@ tabpfn-client==0.11.4
 tabpfn-common-utils==0.2.23
 tabsil==0.2.2
 tabstar==1.1.15
+thinkcat==1.0.2
 threadpoolctl==3.6.0
 tokenizers==0.23.3
 torch==2.13.0
