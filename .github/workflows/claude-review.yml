@@ -8,6 +8,7 @@ name: Claude review
 # CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) and the labels claude-approved,
 # needs-maintainer and pretraining-overlap. The gate's conditions: docs/automation.md, section 3.
 #
+# Contributions come from forks: allow_fork_prs is "true" (the action skips forks by default).
 # pull_request_target runs with this repository's secrets, so the pull request's code is never
 # checked out: Claude reads it through `gh pr view/diff/checks` only. The review and overlap jobs
 # check out, without credentials, only their skill and the few base-branch files they may read.
@@ -105,6 +106,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_non_write_users: "*"
+          allow_fork_prs: "true"
           prompt: ${{ env.PROMPT }}
           claude_args: ${{ env.CLAUDE_ARGS }}
       - id: two
@@ -113,6 +115,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_non_write_users: "*"
+          allow_fork_prs: "true"
           prompt: ${{ env.PROMPT }}
           claude_args: ${{ env.CLAUDE_ARGS }}
 
@@ -145,6 +148,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_non_write_users: "*"
+          allow_fork_prs: "true"
           prompt: |
             Pull request #${{ github.event.pull_request.number }} of ${{ github.repository }} adds the model models/${{ needs.reset.outputs.model }}/.
             Follow .claude/skills/review-overlap/SKILL.md exactly; read nothing else from disk but splits/manifest.json.
