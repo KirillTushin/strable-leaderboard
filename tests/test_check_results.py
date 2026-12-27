@@ -1,5 +1,5 @@
-"""Checks that a results file with impossible scores, wrong row counts or empty scores is rejected before it
-reaches the board."""
+"""Checks that a results file with impossible scores, wrong row counts, empty scores or folds missing without a
+reason is rejected before it reaches the board."""
 
 import pandas as pd
 
@@ -25,7 +25,7 @@ def _rows(encoder="tfidf", tables=("r1", "c1"), folds=(0, 1, 2)):
 def test_complete_file_has_no_problems(tmp_path):
     path = tmp_path / "ridge.csv"
     _rows().to_csv(path, index=False)
-    problems, coverage = check(path, MANIFEST)
+    problems, coverage = check(path, MANIFEST, partial={})
     assert problems == []
     assert any(line.endswith("both            6/6 folds") for line in coverage)
 
@@ -36,16 +36,41 @@ def test_problems_are_reported(tmp_path):
     df.loc[3, "n_test"] = 11  # disagrees with the manifest
     path = tmp_path / "other.csv"  # file name differs from the model column
     df.to_csv(path, index=False)
-    problems, coverage = check(path, MANIFEST)
+    problems, coverage = check(path, MANIFEST, partial={})
     assert any("model must be 'other'" in p for p in problems)
     assert any("R² cannot exceed 1" in p for p in problems)
     assert any("n_train or n_test" in p for p in problems)
-    assert any(line.endswith("both            4/6 folds incomplete") for line in coverage)
+    assert any(line.endswith("both            4/6 folds, missing: 2 without a reason") for line in coverage)
     df.loc[1, "score"] = float("nan")  # a fold without a score: a problem, and not a covered fold
     df.to_csv(path, index=False)
-    problems, coverage = check(path, MANIFEST)
+    problems, coverage = check(path, MANIFEST, partial={})
     assert "1 rows without a score" in problems
-    assert any(line.endswith("both            3/6 folds incomplete") for line in coverage)
+    assert any(line.endswith("both            3/6 folds, missing: 3 without a reason") for line in coverage)
+
+
+def test_missing_folds_need_a_reason(tmp_path):
+    path = tmp_path / "ridge.csv"
+    _rows(folds=(0, 1)).to_csv(path, index=False)  # fold 2 of r1 and of c1 missing
+    problems, coverage = check(path, MANIFEST, partial={})
+    assert problems == ["tfidf+ridge: 2 folds have no result and no reason in site/partial.json, e.g. c1 fold 2"]
+    oom = {"tfidf+ridge": {"oom": {"r1": [2]}, "time_limit": {"c1": [2]}}}
+    problems, coverage = check(path, MANIFEST, partial=oom)
+    assert problems == []
+    assert any(line.endswith("both            4/6 folds, missing: 1 out of GPU memory, 1 over the 7-day time limit")
+               for line in coverage)
+    assert any(line.endswith("regression      2/3 folds, missing: 1 out of GPU memory") for line in coverage)
+    extra = {"tfidf+ridge": {"oom": {"r1": [1, 2]}, "time_limit": {"c1": [2]}}}  # r1 fold 1 has a result
+    assert check(path, MANIFEST, partial=extra)[0] == [
+        "tfidf+ridge: site/partial.json gives a reason for 1 folds that have a result or are not expected, e.g. r1 fold 1"]
+    for bad in [{"tfidf+ridge": {"other": {"r1": [2]}}}, {"tfidf+ridge": {"oom": {"x9": [2]}}},
+                {"tfidf+ridge": {"oom": {"r1": [3]}}}, {"tfidf+ridge": {"oom": {"r1": [True]}}},
+                {"tfidf+ridge": {"oom": {"r1": []}}}, {"tfidf+ridge": {}}, []]:
+        assert check(path, MANIFEST, partial=bad)[0], bad
+    assert check(path, MANIFEST, partial={"tfidf+ridge": {"oom": {"r1": [2]}, "time_limit": {"r1": [2]}}})[0] == [
+        "partial.json: tfidf+ridge gives two reasons for one fold"]
+    test_path = tmp_path / "test-ridge.csv"  # a test run, never published, needs no reasons
+    _rows(folds=(0,)).assign(model="test-ridge").to_csv(test_path, index=False)
+    assert check(test_path, MANIFEST, partial={})[0] == []
 
 
 def test_paper_rows_need_only_a_total_time(tmp_path):
@@ -53,17 +78,17 @@ def test_paper_rows_need_only_a_total_time(tmp_path):
     df["fit_s"] = None; df["predict_s"] = None; df["total_s"] = 1.5
     path = tmp_path / "ridge.csv"
     df.to_csv(path, index=False)
-    assert check(path, MANIFEST)[0] == []
+    assert check(path, MANIFEST, partial={})[0] == []
     df["total_s"] = None
     df.to_csv(path, index=False)
-    assert any("needs fit_s and predict_s, or total_s" in p for p in check(path, MANIFEST)[0])
+    assert any("needs fit_s and predict_s, or total_s" in p for p in check(path, MANIFEST, partial={})[0])
 
 
 def test_tuned_rows_sit_next_to_default_rows(tmp_path):
     tuned = _rows().assign(variant="tuned")
     path = tmp_path / "ridge.csv"
     pd.concat([_rows(), tuned]).to_csv(path, index=False)
-    problems, coverage = check(path, MANIFEST)
+    problems, coverage = check(path, MANIFEST, partial={})
     assert problems == [] and sum(line.endswith("6/6 folds") for line in coverage) == 2
     pd.concat([_rows(), tuned.assign(variant="ensembled")]).to_csv(path, index=False)
-    assert any("variant must be one of" in p for p in check(path, MANIFEST)[0])
+    assert any("variant must be one of" in p for p in check(path, MANIFEST, partial={})[0])

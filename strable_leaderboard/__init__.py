@@ -20,9 +20,13 @@ FLAGS = "site/flags.json"
 # Per pipeline id, the maintainer's one-sentence note (e.g. a detail of how it was run), set by hand;
 # read by scripts/build_site_data.py, shown when the pipeline is hovered.
 NOTES = "site/notes.json"
-# What a results pull request commits: the files scripts/build_site_data.py builds, FLAGS and NOTES.
+# Per pipeline id with folds that have no result, why: {"<id>": {"<reason>": {"<table>": [<outer folds>]}}}, the
+# reasons of check_results.REASONS; set by the maintainer by hand. Read by check_results and scripts/build_site_data.py,
+# which refuse a pipeline with a fold that has neither a result nor a reason; the page tags these pipelines "partial".
+PARTIAL = "site/partial.json"
+# What a results pull request commits: the files scripts/build_site_data.py builds, FLAGS, NOTES and PARTIAL.
 RESULTS_FILES = ("site/results.json", "site/results.parquet", "site/results_per_fold.parquet",
-                 "site/results_per_fold.csv", FLAGS, NOTES)
+                 "site/results_per_fold.csv", FLAGS, NOTES, PARTIAL)
 SLUG = re.compile(r"^[a-z0-9][a-z0-9.-]*$")  # a model folder name
 # Example folders for contributors: the dispatcher never runs them.
 EXAMPLES = {"ridge"}

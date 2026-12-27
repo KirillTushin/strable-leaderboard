@@ -241,7 +241,7 @@ table.hs { width: 100%; border-collapse: collapse; font-family: var(--f-mono); f
 .tag { font: 600 10px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--ink-3); border: 1px solid var(--line); padding: 3px 5px; border-radius: 999px; white-space: nowrap; }
 .tag.e2e { color: var(--accent-2); border-color: var(--accent-2); }
 .tag.tuned { color: var(--accent-text); border-color: var(--accent-text); }
-.tag.oom { color: var(--ink-2); border-style: dashed; border-color: var(--ink-3); }
+.tag.partial { color: var(--ink-2); border-style: dashed; border-color: var(--ink-3); }
 /* ∩: possible pre-training overlap, a small grey box next to the name; its tooltip links the evidence */
 .ovl { display: inline-flex; }
 .ovl-mark { appearance: none; margin: 0; padding: 0; width: 18px; height: 18px; flex: none; display: inline-grid; place-items: center; font: 500 13px/1 var(--f-body); color: var(--ink-2); background: color-mix(in srgb, var(--ink-3) 14%, transparent); border: 1px solid color-mix(in srgb, var(--ink-3) 38%, transparent); border-radius: 5px; }
@@ -562,6 +562,13 @@ a.linkbtn { display: inline-flex; align-items: center; text-decoration: none; }
             <button type="button" id="api-hide" data-api="hide" aria-pressed="false" title="API models are left out of the table and the plot">Hide</button>
           </div>
         </div>
+        <div class="ctl" id="ctl-partial" hidden>
+          <span class="cap" id="partial-lbl">Partial runs</span>
+          <div class="seg" role="group" aria-labelledby="partial-lbl">
+            <button type="button" id="partial-show" data-partial="show" aria-pressed="true" title="Pipelines with some folds without a result are in the table, the plot and the Pareto Front, scored over the folds completed">Show</button>
+            <button type="button" id="partial-hide" data-partial="hide" aria-pressed="false" title="Pipelines with some folds without a result are left out of the table and the plot">Hide</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -721,13 +728,16 @@ a.linkbtn { display: inline-flex; align-items: center; text-decoration: none; }
    site/notes.json, shown when it is hovered. overlap: true when the maintainer marked the model's (or the encoder's) pre-training
    data as possibly overlapping STRABLE's tables, with overlap_evidence, a URL, and overlap_tip, the mark's text when it is
    not OVERLAP_TIP. api: true when the model runs on its
-   provider's servers (hardware "api"), with api_version, the version the provider reported. Empty
+   provider's servers (hardware "api"), with api_version, the version the provider reported. missing: per task
+   with folds without a result, the number of folds per reason (REASONS), from site/partial.json. Empty
    until the file has loaded. */
 let DATA = [], HISTORY = [], VERSION = '', BUILT = '', LOADED = false, LOADS = 0;  // HISTORY: results/versions.yaml; LOADS: successful loads
 const README = 'https://github.com/gblayer/strable-leaderboard#submit-a-model';  // the README heading "Submit a model"
 const OVERLAP_NAME = 'possible pre-training overlap';
 const OVERLAP_TIP = "Possible overlap between this model's pre-training data and STRABLE tables.";
 const API_NAME = 'API model';
+const REASONS = { oom: 'out of GPU memory', time_limit: 'over the 7-day time limit' };  // why a partial run lacks folds
+const PARTIAL_TIP = 'Pipelines with some folds without a result: out of GPU memory on the largest GPU, or over the 7-day time limit.';
 const API_TIP = "Runs on the provider's servers, not verified";
 const API_PROVIDER = { 'ChakraTab (medium)': 'YHat Labs', 'TabPFN-4': 'Prior Labs', 'TabPFN-4-Plus': 'Prior Labs' };  // the name shown after "the provider" in the time's text
 const API_NOTE = { 'ChakraTab (medium)': 'ChakraTab: YHat-reported time + encoding', 'TabPFN-4': 'TabPFN-4: Prior Labs-reported time + encoding', 'TabPFN-4-Plus': 'TabPFN-4-Plus: Prior Labs-reported time' };  // under the table, for the models listed with their provider's time
@@ -751,7 +761,7 @@ function viewLabels() {
   return { metric: t.metric, colSub: t.colSub + w, axis: W + ' ' + t.axis, sub: W + ' ' + t.over + TIME_SUB };
 }
 const TIME_AXIS = 'Total run time per 1K samples (s), log scale';
-const state = { colour: 'default', task: 'both', score: 'median', sort: 'pareto', enc: null, lrn: null, hw: null, overlap: 'show', api: 'show', hot: null, hl: null };  // hl: null or { f: 'enc' or 'lrn', name }, the encoder or learner highlighted on the plot; colour: the plot's points, default (on or off the Pareto Front) or by encoder family; score: median or mean; enc, lrn, hw: null (all) or the Set of entries shown; overlap, api: show or hide the models marked ∩, API; api is also pareto: shown, and in the Pareto Front
+const state = { colour: 'default', task: 'both', score: 'median', sort: 'pareto', enc: null, lrn: null, hw: null, overlap: 'show', api: 'show', partial: 'show', hot: null, hl: null };  // hl: null or { f: 'enc' or 'lrn', name }, the encoder or learner highlighted on the plot; colour: the plot's points, default (on or off the Pareto Front) or by encoder family; score: median or mean; enc, lrn, hw: null (all) or the Set of entries shown; overlap, api, partial: show or hide the models marked ∩, API, the partial runs; api is also pareto: shown, and in the Pareto Front
 /* The encoder type of a pipeline, as in the paper's figure: fitted on the table (TargetEncoder, Tf-Idf),
    pre-trained (every language model, FastText, TILE, Tarte), or none, end-to-end. */
 const FITTED = new Set(['Tf-Idf', 'TargetEncoder']);
@@ -765,8 +775,9 @@ const sv = (tag, attrs) => { const n = document.createElementNS(SVGNS, tag); for
 
 /* One row per pipeline for the chosen task: median (or mean) score and median total run time per 1K samples.
    A pipeline without results for that task is left out, and so is one marked ∩ (API) when the
-   Overlap (API) switch says Hide. A pipeline with fewer fold rows than the task has (out of GPU memory on the others) is tagged OOM; folds:
-   [fold rows with a result, fold rows of the task]. */
+   Overlap (API) switch says Hide. A pipeline with fewer fold rows than the task has is a partial run, tagged partial,
+   and left out when the Partial runs switch says Hide; folds: [fold rows with a result, fold rows of the task];
+   missing: {reason: fold rows} of the others. */
 const num = (v) => (v == null || Number.isNaN(v) ? NaN : v);
 const isUrl = (u) => typeof u === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(u);
 const anyOverlap = () => DATA.some((d) => d.overlap === true);
@@ -774,6 +785,9 @@ const hidingOverlap = () => state.overlap === 'hide' && anyOverlap();
 const anyApi = () => DATA.some((d) => d.api === true);
 const hidingApi = () => state.api === 'hide' && anyApi();
 const apiInFront = () => state.api === 'pareto' && anyApi();
+const isPartial = (v) => !!v && v.length > 3 && v[2] < v[3];
+const anyPartial = () => DATA.some((d) => ['both', 'reg', 'clf'].some((k) => isPartial(d[k])));
+const hidingPartial = () => state.partial === 'hide' && anyPartial();
 const encOf = (d) => (d.kind === 'e2e' ? E2E : d.enc);
 /* The Compute entry of a pipeline: the GPUs its rows ran on, short (NVIDIA A100-PCIE-40GB: A100) and
    joined with + when there are several; an encoder and its learners on other GPU types keep their roles, in
@@ -793,9 +807,10 @@ function items(task) {
   const rows = [];
   for (const d of DATA) {
     const v = d[task], overlap = d.overlap === true, api = d.api === true;
-    if (!v || (overlap && state.overlap === 'hide') || (api && state.api === 'hide') || (state.enc && !state.enc.has(encOf(d))) || (state.lrn && !state.lrn.has(d.lrn)) || (state.hw && !state.hw.has(hwOf(d)))) continue;
+    if (!v || (overlap && state.overlap === 'hide') || (api && state.api === 'hide') || (isPartial(v) && state.partial === 'hide') || (state.enc && !state.enc.has(encOf(d))) || (state.lrn && !state.lrn.has(d.lrn)) || (state.hw && !state.hw.has(hwOf(d)))) continue;
     rows.push({ id: d.id, enc: d.enc, lrn: d.lrn, kind: d.kind, hw: d.hw,
-      tuned: d.variant === 'tuned', incomplete: v.length > 3 && v[2] < v[3], folds: v.length > 3 ? [v[2], v[3]] : null,
+      tuned: d.variant === 'tuned', incomplete: isPartial(v), folds: v.length > 3 ? [v[2], v[3]] : null,
+      missing: d.missing && typeof d.missing[task] === 'object' ? d.missing[task] : null,
       overlap: overlap, evidence: overlap && isUrl(d.overlap_evidence) ? d.overlap_evidence : null,
       overlapTip: typeof d.overlap_tip === 'string' && d.overlap_tip.trim() ? d.overlap_tip : OVERLAP_TIP,
       api: api, apiTimeReported: api && d.api_time_reported === true,
@@ -824,10 +839,12 @@ function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n 
 const fmtS = (v) => v.toFixed(3);
 function fmtN(t) { if (Number.isNaN(t)) return '—'; if (t < 1) return t.toFixed(2); if (t < 10) return t.toFixed(1); return Math.round(t).toLocaleString('en-US'); }
 const fmtT = (t) => fmtN(t) + ' s';
-const TAGS = [['e2e', 'end-to-end', (d) => d.kind === 'e2e'], ['tuned', 'tuned', (d) => d.tuned], ['oom', 'OOM', (d) => d.incomplete]];
+const TAGS = [['e2e', 'end-to-end', (d) => d.kind === 'e2e'], ['tuned', 'tuned', (d) => d.tuned], ['partial', 'partial', (d) => d.incomplete]];
 const tagsOf = (d) => TAGS.filter((t) => t[2](d));
-/* An OOM pipeline's share of folds completed, rounded down (323 of 324 is 99%, never 100%). */
-const foldsText = (d) => Math.floor((100 * d.folds[0]) / d.folds[1]) + '% of the folds completed';
+/* A partial run's share of folds completed, rounded down (323 of 324 is 99%, never 100%), and why the others are
+   missing, e.g. "97% of the folds completed. Missing: 6 out of GPU memory, 1 over the 7-day time limit." */
+const partialText = (d) => Math.floor((100 * d.folds[0]) / d.folds[1]) + '% of the folds completed.' + (!d.missing ? '' :
+  ' Missing: ' + Object.keys(REASONS).filter((r) => d.missing[r] > 0).map((r) => d.missing[r] + ' ' + REASONS[r]).join(', ') + '.');
 const tagEl = (cls, name) => el('span', 'tag ' + cls, name.toUpperCase());
 
 /* ∩, right after the name of a pipeline whose model may have seen STRABLE tables in pre-training, and
@@ -918,7 +935,7 @@ function renderTable(list, front, rows) {
       }
     }
     const tr = el('tr', 'row' + (i < nTop ? ' top' : '') + (i === 0 && nTop ? ' top-first' : '') + (i === nTop - 1 ? ' top-last' : '')); tr.tabIndex = 0; tr.dataset.id = d.id;
-    tr.setAttribute('aria-label', ordinal(i + 1) + ', ' + pipeName(d) + (d.kind === 'e2e' ? ', end-to-end' : ', modular') + ', ' + T.metric + ' ' + fmtS(d.s) + ', ' + timeText(d) + (d.api ? '' : ', ' + hwText(d)) + (d.note ? ', note: ' + d.note : '') + (d.incomplete ? ', out of GPU memory on some folds, ' + foldsText(d) : '') + (d.overlap ? ', ' + OVERLAP_NAME : '') + (d.api ? ", runs on the provider's servers" : '') + (front.has(d.id) ? ', on the Pareto Front' : ', not on the Pareto Front'));
+    tr.setAttribute('aria-label', ordinal(i + 1) + ', ' + pipeName(d) + (d.kind === 'e2e' ? ', end-to-end' : ', modular') + ', ' + T.metric + ' ' + fmtS(d.s) + ', ' + timeText(d) + (d.api ? '' : ', ' + hwText(d)) + (d.note ? ', note: ' + d.note : '') + (d.incomplete ? ', partial run, ' + partialText(d) : '') + (d.overlap ? ', ' + OVERLAP_NAME : '') + (d.api ? ", runs on the provider's servers" : '') + (front.has(d.id) ? ', on the Pareto Front' : ', not on the Pareto Front'));
     tr.appendChild(el('td', 'rank', ordinal(i + 1)));
     const td = el('td'); const p = el('div', 'pipe');
     if (d.kind !== 'e2e') { p.appendChild(hlButton('enc', d.enc)); p.appendChild(el('span', 'join', '+')); }
@@ -928,7 +945,7 @@ function renderTable(list, front, rows) {
     if (d.note) p.appendChild(noteMark(d));
     for (const [cls, name] of tagsOf(d)) {
       const t = p.appendChild(tagEl(cls, name));
-      if (cls === 'oom') t.title = foldsText(d);
+      if (cls === 'partial') t.title = partialText(d);
     }
     p.appendChild(el('span', 'leader'));
     if (front.has(d.id)) p.appendChild(starSvg());
@@ -988,7 +1005,7 @@ function niceStep(range) {
   const raw = range / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
   return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p;
 }
-/* The plot depends only on the data, the Task view and the Score, Overlap and API switches, never on Sort.
+/* The plot depends only on the data, the Task view and the Score, Overlap, API and Partial runs switches, never on Sort.
    A square per pipeline, a circle for an API model's. */
 function renderPlot(list, front) {
   const host = $('plot'); host.textContent = '';
@@ -1110,7 +1127,8 @@ function showTip(id) {
   tip.appendChild(el('div', g.d.apiTimeReported ? 'wrap' : null, timeText(g.d)));
   if (g.d.api) tip.appendChild(el('div', 'wrap', apiTip(g.d)));
   if (g.d.note) tip.appendChild(el('div', 'wrap', g.d.note));
-  tip.appendChild(el('div', 'muted', (g.d.kind === 'e2e' ? 'End-to-end' : 'Modular') + (g.d.api ? '' : ' · ' + hwText(g.d)) + (g.d.incomplete ? ' · OOM, ' + foldsText(g.d) : '') + (g.on ? ' · ★ Pareto Front' : ' · not on the Pareto Front')));
+  if (g.d.incomplete) tip.appendChild(el('div', 'wrap', 'Partial run: ' + partialText(g.d)));
+  tip.appendChild(el('div', 'muted', (g.d.kind === 'e2e' ? 'End-to-end' : 'Modular') + (g.d.api ? '' : ' · ' + hwText(g.d)) + (g.on ? ' · ★ Pareto Front' : ' · not on the Pareto Front')));
   tip.hidden = false;
   const svg = $('plot').querySelector('svg'); const k = svg.getBoundingClientRect().width / plotGeom.W;
   const tw = tip.offsetWidth, th = tip.offsetHeight, hostW = $('plot').clientWidth;
@@ -1156,7 +1174,7 @@ function renderNone(f) {
   plotKey = null;
 }
 
-let plotKey = null;  // the Task view, Score, Encoders, Learners, Compute, Overlap and API switches and load the plot was drawn for
+let plotKey = null;  // the Task view, Score, Encoders, Learners, Compute, Overlap, API and Partial runs switches and load the plot was drawn for
 
 /* The Encoders, Learners and Compute dropdowns: one checkbox per entry of the Task view (Encoders: End-to-end
    for the models that read raw strings; Learners: the model's name, end-to-end models included; Compute: see
@@ -1220,14 +1238,14 @@ for (const f of Object.keys(FILTERS)) {
 }
 function render() {
   const list = items(state.task), none = Object.keys(FILTERS).find((f) => state[f] && !state[f].size);
-  $('board-sub').textContent = viewLabels().sub + (list.some((d) => d.incomplete) ? ' · OOM pipelines: over the folds completed' : '');
+  $('board-sub').textContent = viewLabels().sub + (list.some((d) => d.incomplete) ? ' · partial runs: over the folds completed' : '');
   if (!list.length && !none && (state.enc || state.lrn || state.hw)) { state.enc = state.lrn = state.hw = null; return render(); }  // nothing chosen is in this view
   if (!list.length && !none) return;
   if (none) renderNone(none);
   else {
     const front = paretoSet(list), rows = ordered(list, state.sort, front);
     renderTable(list, front, rows);
-    const key = state.colour + state.task + state.score + filterKey('enc') + '|' + filterKey('lrn') + '|' + filterKey('hw') + state.overlap + state.api + LOADS;
+    const key = state.colour + state.task + state.score + filterKey('enc') + '|' + filterKey('lrn') + '|' + filterKey('hw') + state.overlap + state.api + state.partial + LOADS;
     if (plotKey !== key) { renderPlot(list, front); plotKey = key; }
     setHot(state.hot);  // the table rows are new; the plot may be the same
     renderTicker(list, front);
@@ -1249,6 +1267,9 @@ function render() {
   $('ctl-overlap').title = OVERLAP_TIP;
   ['show', 'pareto', 'hide'].forEach((k) => $('api-' + k).setAttribute('aria-pressed', String(state.api === k)));
   $('ctl-api').hidden = !anyApi();  // no switch while the board has no API model
+  ['show', 'hide'].forEach((k) => $('partial-' + k).setAttribute('aria-pressed', String(state.partial === k)));
+  $('ctl-partial').hidden = !anyPartial();  // no switch while every pipeline has all its folds
+  $('ctl-partial').title = PARTIAL_TIP;
   $('legend-api').hidden = !list.some((d) => d.api);
   const apiNotes = Object.keys(API_NOTE).filter((lrn) => list.some((d) => d.apiTimeReported && d.lrn === lrn)).map((lrn) => API_NOTE[lrn]);
   if (list.some((d) => d.api)) apiNotes.push(apiInFront() ? 'Pareto Front computed with the API models' : 'API models are not part of the Pareto Front');
@@ -1263,6 +1284,7 @@ document.querySelectorAll('[data-colour]').forEach((b) => b.addEventListener('cl
 document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => { state.sort = b.dataset.sort; render(); }));
 document.querySelectorAll('[data-overlap]').forEach((b) => b.addEventListener('click', () => { state.overlap = b.dataset.overlap; render(); }));
 document.querySelectorAll('[data-api]').forEach((b) => b.addEventListener('click', () => { state.api = b.dataset.api; render(); }));
+document.querySelectorAll('[data-partial]').forEach((b) => b.addEventListener('click', () => { state.partial = b.dataset.partial; render(); }));
 
 /* results.json, built from results/ after each merge, sits next to this page. It is read at start
    and whenever Refresh is clicked, so the board updates without a page reload. If it cannot be read
@@ -1348,16 +1370,16 @@ $('cite-modal').addEventListener('keydown', (ev) => {
 /* ---------- downloads: the plot and the ranking of the current view ---------- */
 const VIEW_NAMES = { both: 'Both (R² & AUC)', reg: 'Regression (R²)', clf: 'Classification (AUC)' };
 const SORT_NAMES = { pareto: 'Pareto Front first', score: 'by score', time: 'by time' };
-const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', Pareto Front computed with the API models' : '');
+const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', Pareto Front computed with the API models' : '') + (hidingPartial() ? ', partial runs hidden' : '');
 const COLUMNS = {
   rank: 'position in the current order',
   pipeline: 'encoder + learner, or the learner alone for end-to-end pipelines',
   variant: 'default configuration, or tuned',
-  tags: 'end-to-end, tuned, OOM (out of GPU memory on some folds, with the share of folds completed: its score and time are computed over these folds only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
-  median_score: { both: 'median over all fold rows (108 tables x 3 outer folds; fewer for an OOM pipeline) of R² (regression) and ROC-AUC (classification), as in the paper\'s Figure 4a',
-    reg: 'median R² over the 76 regression tables x 3 outer folds (fewer for an OOM pipeline)', clf: 'median ROC-AUC over the 32 classification tables x 3 outer folds (fewer for an OOM pipeline)' },
-  mean_score: { both: 'mean over all fold rows (108 tables x 3 outer folds; fewer for an OOM pipeline) of R² (regression) and ROC-AUC (classification); a fold where a pipeline fails (R² far below 0) pulls it down',
-    reg: 'mean R² over the 76 regression tables x 3 outer folds (fewer for an OOM pipeline); a fold where a pipeline fails (R² far below 0) pulls it down', clf: 'mean ROC-AUC over the 32 classification tables x 3 outer folds (fewer for an OOM pipeline)' },
+  tags: 'end-to-end, tuned, partial (some folds without a result, out of GPU memory or over the 7-day time limit, with the share of folds completed and the reasons: its score and time are computed over the folds completed only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
+  median_score: { both: 'median over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification), as in the paper\'s Figure 4a',
+    reg: 'median R² over the 76 regression tables x 3 outer folds (fewer for a partial run)', clf: 'median ROC-AUC over the 32 classification tables x 3 outer folds (fewer for a partial run)' },
+  mean_score: { both: 'mean over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification); a fold where a pipeline fails (R² far below 0) pulls it down',
+    reg: 'mean R² over the 76 regression tables x 3 outer folds (fewer for a partial run); a fold where a pipeline fails (R² far below 0) pulls it down', clf: 'mean ROC-AUC over the 32 classification tables x 3 outer folds (fewer for a partial run)' },
   median_time_per_1k_s: 'median over the same fold rows of the total run time (encoding, training, prediction) in seconds per 1,000 samples',
   note: 'the maintainer\'s note on the pipeline, e.g. a detail of how it was run; empty when none',
   pareto_front: 'yes when the score (median or mean, as in the view) is strictly higher than that of every faster pipeline'
@@ -1377,8 +1399,8 @@ function loadLib(name) {
     document.head.appendChild(s);
   }));
 }
-const PLOT_KINDS = ['svg', 'png', 'jpeg', 'pdf'];  // the plot follows the Task, Score, Encoders, Learners, Compute, Overlap and API only, the ranking also the Sort
-const viewKey = (plot) => state.task + (state.score === 'mean' ? '-mean' : '') + (state.enc ? '-enc-' + filterKey('enc') : '') + (state.lrn ? '-lrn-' + filterKey('lrn') : '') + (state.hw ? '-compute-' + filterKey('hw') : '') + (plot || state.sort === 'pareto' ? '' : '-by-' + state.sort) + (hidingOverlap() ? '-no-overlap' : '') + (hidingApi() ? '-no-api' : apiInFront() ? '-api-pareto' : '') + (plot && state.hl ? '-highlight-' + slug(state.hl.name) : '');
+const PLOT_KINDS = ['svg', 'png', 'jpeg', 'pdf'];  // the plot follows the Task, Score, Encoders, Learners, Compute, Overlap, API and Partial runs only, the ranking also the Sort
+const viewKey = (plot) => state.task + (state.score === 'mean' ? '-mean' : '') + (state.enc ? '-enc-' + filterKey('enc') : '') + (state.lrn ? '-lrn-' + filterKey('lrn') : '') + (state.hw ? '-compute-' + filterKey('hw') : '') + (plot || state.sort === 'pareto' ? '' : '-by-' + state.sort) + (hidingOverlap() ? '-no-overlap' : '') + (hidingApi() ? '-no-api' : apiInFront() ? '-api-pareto' : '') + (hidingPartial() ? '-no-partial' : '') + (plot && state.hl ? '-highlight-' + slug(state.hl.name) : '');
 const fileName = (ext, plot, tag = '') => 'strable-leaderboard_' + VERSION + '_' + BUILT + '_' + viewKey(plot) + tag + '.' + ext;
 function saveFile(name, blob) {
   const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -1391,7 +1413,7 @@ function exportRows() {
   const list = items(state.task), front = paretoSet(list), key = state.score + '_score';
   return ordered(list, state.sort, front).map((d, i) => ({
     rank: i + 1, pipeline: d.kind === 'e2e' ? d.lrn : d.enc + ' + ' + d.lrn, variant: d.tuned ? 'tuned' : 'default',
-    tags: tagsOf(d).map((t) => (t[0] === 'oom' ? 'OOM (' + foldsText(d) + ')' : t[1])).concat(d.overlap ? [OVERLAP_NAME] : [], d.api ? [API_NAME] : []).join('; '), [key]: d.s, median_time_per_1k_s: Number.isNaN(d.t) ? null : d.t,
+    tags: tagsOf(d).map((t) => (t[0] === 'partial' ? 'partial (' + partialText(d) + ')' : t[1])).concat(d.overlap ? [OVERLAP_NAME] : [], d.api ? [API_NAME] : []).join('; '), [key]: d.s, median_time_per_1k_s: Number.isNaN(d.t) ? null : d.t,
     pareto_front: front.has(d.id) ? 'yes' : 'no', note: d.note || '' }));
 }
 function exportMeta() {
@@ -1557,7 +1579,7 @@ function placeCaret() {
 placeCaret();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCaret);
 
-/* ---------- demo tour: task, score, sort, encoders, compute, overlap, API, table, plot, refresh, history, downloads, cite, adding a model ---------- */
+/* ---------- demo tour: task, score, sort, encoders, compute, overlap, API, partial runs, table, plot, refresh, history, downloads, cite, adding a model ---------- */
 const TOUR = [
   { sel: '#ctl-task', block: 'center', task: 'reg',
     text: 'Task. Switch between all 108 tables, the regression tables or the classification tables. The table, the plot and the ticker follow.' },
@@ -1575,8 +1597,10 @@ const TOUR = [
     text: 'Overlap ∩. A small ∩ marks models whose pre-training data may include some STRABLE tables. Show, the default, keeps every model; Hide leaves these ones out of the table and the plot.' },
   { sel: '#ctl-api', block: 'center',
     text: "API. A small teal API pill, and a round marker on the plot, mark models that run on their provider's servers: this leaderboard is a third party, and their time is the one the provider reports, not verified here, plus this leaderboard's encoding time. Not in Pareto, the default, lists and plots them but computes the Pareto Front without them; In Pareto computes it with them; Hide leaves them out of the table and the plot." },
+  { sel: '#ctl-partial', block: 'center',
+    text: 'Partial runs. A PARTIAL tag marks pipelines with some folds without a result, because they ran out of GPU memory on the largest GPU or went over the 7-day time limit; their score and time are computed over the folds completed. Show, the default, keeps them; Hide leaves them out of the table and the plot, and the Pareto Front is drawn again without them.' },
   { sel: '#tbl-card', block: 'center', hot: 'contexttab',
-    text: 'The table holds every pipeline ever run: scroll inside it. Tags mark end-to-end, tuned and OOM rows (out of GPU memory on some folds; hover OOM for the share of folds completed), ∩ marks models whose pre-training may overlap STRABLE, API those that run on their provider\'s servers, a star marks the Pareto Front, and hovering a row lights its point in the plot.' },
+    text: 'The table holds every pipeline ever run: scroll inside it. Tags mark end-to-end, tuned and partial rows (some folds without a result; hover PARTIAL for the share of folds completed and why the others are missing), ∩ marks models whose pre-training may overlap STRABLE, API those that run on their provider\'s servers, a star marks the Pareto Front, and hovering a row lights its point in the plot.' },
   { sel: '#plot-card', block: 'center', hot: 'tfidf+tabpfn-2.5',
     text: 'The plot: the score against total run time per 1K samples, log scale. The line is the Pareto Front and the arrow points to the ideal corner. Hover a point for its numbers.' },
   { sel: '#plot-card', block: 'center', hl: { f: 'enc', name: 'TILE-Llama3.1-8B' },
@@ -1593,7 +1617,8 @@ const TOUR = [
     text: 'Submit a model: open a pull request on the leaderboard repository. We run it on our hardware and the board refreshes. The panel at the bottom takes feature suggestions.' }
 ];
 let tour = null;
-/* The steps whose control is on the page: the Overlap (API) switch only shows when a model is marked (an API model). */
+/* The steps whose control is on the page: the Overlap (API, Partial runs) switch only shows when a model is marked (an API
+   model, a partial run). */
 const tourSteps = () => TOUR.filter((s) => !(document.querySelector(s.sel) || {}).hidden);
 function clearFocus() { document.querySelectorAll('.tour-focus').forEach((n) => n.classList.remove('tour-focus')); }
 function startBar() {
@@ -1601,7 +1626,7 @@ function startBar() {
   if (tour && tour.playing) { b.style.transition = 'width 7000ms linear'; b.style.width = '100%'; }
 }
 function applyStep(s) {
-  state.task = s.task || 'both'; state.score = s.score || 'median'; state.sort = s.sort || 'pareto'; state.enc = s.enc ? new Set(s.enc) : null; state.lrn = s.lrn ? new Set(s.lrn) : null; state.hw = s.hw ? new Set(s.hw) : null; state.overlap = 'show'; state.api = 'show';
+  state.task = s.task || 'both'; state.score = s.score || 'median'; state.sort = s.sort || 'pareto'; state.enc = s.enc ? new Set(s.enc) : null; state.lrn = s.lrn ? new Set(s.lrn) : null; state.hw = s.hw ? new Set(s.hw) : null; state.overlap = 'show'; state.api = 'show'; state.partial = 'show';
   state.hot = s.hot || null; state.hl = s.hl || null;
   render();
 }
@@ -1629,7 +1654,7 @@ function nextStep() { if (!tour) return; if (tour.i < tour.steps.length - 1) { t
 function prevStep() { if (tour && tour.i > 0) { tour.i--; showStep(); } }
 function startTour() {
   if (tour) return;
-  tour = { i: 0, steps: tourSteps(), playing: true, timer: null, saved: { task: state.task, score: state.score, sort: state.sort, enc: state.enc, lrn: state.lrn, hw: state.hw, overlap: state.overlap, api: state.api, hl: state.hl } };
+  tour = { i: 0, steps: tourSteps(), playing: true, timer: null, saved: { task: state.task, score: state.score, sort: state.sort, enc: state.enc, lrn: state.lrn, hw: state.hw, overlap: state.overlap, api: state.api, partial: state.partial, hl: state.hl } };
   $('tour').hidden = false; $('tour-play').textContent = 'Pause';
   showStep();
 }
@@ -1638,7 +1663,7 @@ function endTour() {
   clearTimeout(tour.timer); clearFocus();
   const s0 = tour.saved; tour = null;
   $('tour').hidden = true;
-  state.task = s0.task; state.score = s0.score; state.sort = s0.sort; state.enc = s0.enc; state.lrn = s0.lrn; state.hw = s0.hw; state.overlap = s0.overlap; state.api = s0.api; state.hot = null; state.hl = s0.hl; render();
+  state.task = s0.task; state.score = s0.score; state.sort = s0.sort; state.enc = s0.enc; state.lrn = s0.lrn; state.hw = s0.hw; state.overlap = s0.overlap; state.api = s0.api; state.partial = s0.partial; state.hot = null; state.hl = s0.hl; render();
 }
 /* The first-visit card: shown once per browser (remembered in localStorage when the browser allows it). Start the
    demo starts the tour; × only closes the card. Either way, and on the Demo button, it does not come back. */
@@ -1675,6 +1700,7 @@ document.addEventListener('keydown', (e) => {
   if (toks.indexOf('no-overlap') >= 0) state.overlap = 'hide';
   if (toks.indexOf('no-api') >= 0) state.api = 'hide';
   if (toks.indexOf('api-pareto') >= 0) state.api = 'pareto';
+  if (toks.indexOf('no-partial') >= 0) state.partial = 'hide';
   refresh(false);
   if (toks.indexOf('demo') >= 0) { hintSeen(); setTimeout(startTour, 600); }
   else { let seen = false; try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) {} $('demo-hint').hidden = seen; }

@@ -12,16 +12,24 @@ instead, which the Checks workflow runs on every pull request that changes it.
 
 One record per pipeline (model, encoder, variant), with a list per view (both, reg, clf):
 [score, time, fold rows, fold rows expected, mean score], or null when the pipeline has no row in that
-view. A model whose card lists the tasks of one family only (``tasks: [regression]``, say) gets that
-view alone: no "both" view, no view for the other family.
+view, and ``missing`` when some fold rows are missing (Partial runs, below). A model whose card lists the
+tasks of one family only (``tasks: [regression]``, say) gets that view alone: no "both" view, no view for the
+other family.
 As in the paper's Figure 4a, score is the median over the fold rows of the view of R² or AUC, and
 time the median of the total run time per 1,000 samples (encoding, training and prediction
-seconds over the table's rows); mean score, their mean, is the page's other Score. A view with fewer
-fold rows than expected (out of GPU memory on the others) is shown with an OOM tag and its share of fold rows;
-``--check`` refuses a view with fewer than MIN_COVERAGE (85%) of them. ``hw`` lists the hardware the rows ran on,
-when recorded. ``note`` is the maintainer's one-sentence note on a pipeline, from ``site/notes.json``
+seconds over the table's rows); mean score, their mean, is the page's other Score. ``hw`` lists the hardware the
+rows ran on, when recorded. ``note`` is the maintainer's one-sentence note on a pipeline, from ``site/notes.json``
 ({pipeline id: note}, next to the JSON), which the page shows when the pipeline is hovered. The page
 computes the ranking and the Pareto front from this file.
+
+Partial runs: a pipeline whose view has fewer fold rows than expected is published only when
+site/partial.json, next to the JSON (``{"<pipeline id>": {"<reason>": {"<table>": [<outer folds>]}}}``, set by
+the maintainer), gives the reason of every missing fold: ``oom`` (out of GPU memory on the board's largest GPU)
+or ``time_limit`` (over the 7-day time limit). The pipeline then gets ``"missing"``, per view with missing folds,
+``{"<reason>": <fold rows>}``, which the page shows with a "partial" tag, its share of fold rows and these
+reasons, and the Parquet file a ``missing_<reason>`` column per reason. ``--check`` refuses a view with fewer than
+MIN_COVERAGE (85%) of its fold rows, a view whose reasons do not add up to fold rows expected minus present, a
+reason for a fold that has a result, and a JSON whose ``missing`` does not match partial.json.
 
 API models: a pipeline whose rows all ran on hardware "api" (on its provider's servers) gets
 ``"api": true`` and ``"api_version"``, the versions its provider reported, which the page marks API,
@@ -58,6 +66,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from strable_leaderboard import SLUG  # noqa: E402
+from strable_leaderboard.check_results import REASONS, partial_folds, partial_problems, pipeline_id, read_partial  # noqa: E402
 from strable_leaderboard.data import MANIFEST  # noqa: E402
 from strable_leaderboard.encoders import NAMES  # noqa: E402
 from strable_leaderboard.metrics import VARIANTS, VIEWS, expected_folds, pareto_front, per_1k  # noqa: E402
@@ -72,7 +81,9 @@ COLUMNS = {
     "median_score": "median over the view's fold rows (tables x 3 outer folds) of R² (regression) and ROC-AUC (classification)",
     "mean_score": "mean over the same fold rows of R² and ROC-AUC; a fold where a pipeline fails (R² far below 0) pulls it down",
     "median_time_per_1k_s": "median over the same fold rows of the total run time (encoding, training, prediction) in s per 1,000 samples",
-    "fold_rows": "fold rows present; fewer than fold_rows_expected means incomplete",
+    "fold_rows": "fold rows present; fewer than fold_rows_expected means a partial run, the missing_* columns say why",
+    "missing_oom": "fold rows without a result because the pipeline ran out of GPU memory on the board's largest GPU",
+    "missing_time_limit": "fold rows without a result because the run went over the 7-day time limit",
     "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view; API models are "
                     "left out and never on it",
     "overlap": "true when the maintainer marked the pre-training data of the model, or of the encoder, as possibly "
@@ -89,6 +100,7 @@ URL = re.compile(r"^https?://[^\s\"'<>]+$")
 # Display names of imported pipelines: the paper's and the TILE paper's selections.
 IMPORTS = [yaml.safe_load((ROOT / "scripts" / f).read_text()) for f in ("paper_selection.yaml", "tile_selection.yaml")]
 PAPER = {key: {k: v for s in IMPORTS for k, v in s[key].items()} for key in ("learners", "encoders")}
+TABLES = json.loads(MANIFEST.read_text())["tables"]
 
 
 def card_of(model: str) -> dict:
@@ -136,6 +148,30 @@ def notes_problems(notes, ids=None) -> list[str]:
 def note_problems(data: dict, notes: dict) -> list[str]:
     """The JSON must carry exactly the notes: a ``note`` on every pipeline of notes.json, and on no other."""
     return [f"{p['id']}: note does not match notes.json" for p in data["pipelines"] if p.get("note") != notes.get(p["id"])]
+
+
+def partial_path(json_path: Path) -> Path:
+    return json_path.with_name("partial.json")
+
+
+def missing_counts(entry: dict, views) -> dict:
+    """Per view key in ``views`` (those with results), {reason: fold rows} of a pipeline's partial.json entry;
+    views without a missing fold are left out."""
+    out = {}
+    for view, tasks in VIEWS.items():
+        why = [r for (t, _), r in partial_folds(entry).items() if TABLES[t]["task"] in tasks]
+        if VIEW_KEYS[view] in views and why:
+            out[VIEW_KEYS[view]] = {r: why.count(r) for r in REASONS if r in why}
+    return out
+
+
+def missing_problems(data: dict, partial) -> list[str]:
+    """partial.json's shape and pipelines, and the JSON's ``missing``, which must be what partial.json gives."""
+    ids = {p["id"] for p in data["pipelines"]}
+    out = partial_problems(partial, TABLES)
+    out += [f"partial.json: no pipeline {pid} on the board" for pid in partial if pid not in ids] if not out else []
+    return out or [f"{p['id']}: missing does not match partial.json" for p in data["pipelines"]
+                   if p.get("missing", {}) != missing_counts(partial.get(p["id"], {}), [v for v in VIEW_KEYS.values() if p.get(v)])]
 
 
 def flags_problems(flags) -> list[str]:
@@ -222,6 +258,10 @@ def build(results_dir: Path, out: Path = ROOT / "site" / "results.json", models=
     notes = read_notes(notes_path(out))
     if notes_problems(notes):
         sys.exit("\n".join(notes_problems(notes)))
+    partial = read_partial(partial_path(out))
+    bad = partial_problems(partial, TABLES)
+    if bad:
+        sys.exit("\n".join(bad))
     pipelines, folds = [], []
     paths = [results_dir / f"{m}.csv" for m in sorted(models)] if models else sorted(results_dir.glob("*.csv"))
     for path in paths:
@@ -229,9 +269,8 @@ def build(results_dir: Path, out: Path = ROOT / "site" / "results.json", models=
         df = pd.read_csv(path)
         for (encoder, variant), rows in df.groupby(["encoder", "variant"], sort=True):
             e2e = encoder == "none"  # the runner writes "none" for models that handle strings
-            pid = path.stem if e2e else f"{encoder}+{path.stem}"
             record = {
-                "id": pid if variant == "default" else f"{pid}:{variant}",
+                "id": pipeline_id(path.stem, encoder, variant),
                 "enc": NAMES.get(encoder, PAPER["encoders"].get(encoder, encoder)), "lrn": card["name"],
                 "kind": "e2e" if e2e else "modular", "variant": variant,
             }
@@ -248,9 +287,15 @@ def build(results_dir: Path, out: Path = ROOT / "site" / "results.json", models=
                 record["note"] = notes[record["id"]]
             folds.append(per_fold(rows, record))
             record.update(summarize(folds[-1], expected, card_views(card)))
+            missing = missing_counts(partial.get(record["id"], {}), [v for v in VIEW_KEYS.values() if record[v]])
+            if missing:
+                record["missing"] = missing
             pipelines.append(record)
     if notes_problems(notes, {p["id"] for p in pipelines}):
         sys.exit("\n".join(notes_problems(notes, {p["id"] for p in pipelines})))
+    unknown = [f"partial.json: no pipeline {pid} on the board" for pid in partial if pid not in {p["id"] for p in pipelines}]
+    if unknown:
+        sys.exit("\n".join(unknown))
     versions = yaml.safe_load((results_dir / "versions.yaml").read_text()) if (results_dir / "versions.yaml").exists() else []
     data = {"version": versions[0]["version"] if versions else "v0.0.0", "built": date.today().isoformat(),
             "history": [{"version": v["version"], "note": v["note"]} for v in versions], "pipelines": pipelines}
@@ -278,6 +323,7 @@ def long_table(data: dict) -> pd.DataFrame:
             rows.append({"version": data["version"], "date": data["built"], "view": view, "view_name": VIEW_NAMES[view],
                          "id": p["id"], "encoder": p["enc"], "learner": p["lrn"], "kind": p["kind"], "variant": p["variant"],
                          "median_score": score, "mean_score": mean, "median_time_per_1k_s": time, "fold_rows": n, "fold_rows_expected": expected,
+                         **{f"missing_{r}": p.get("missing", {}).get(view, {}).get(r, 0) for r in REASONS},
                          "pareto_front": p["id"] in front, "overlap": bool(p.get("overlap")), "api": bool(p.get("api")),
                          "note": p.get("note", "")})
     return pd.DataFrame(rows)
@@ -304,7 +350,8 @@ def per_fold_path(json_path: Path) -> Path:
 
 
 def per_fold_problems(data: dict, path: Path) -> list[str]:
-    """The JSON's medians, means and fold rows, recomputed from the per-fold Parquet; the CSV must hold the same rows."""
+    """The JSON's medians, means and fold rows, recomputed from the per-fold Parquet; the CSV must hold the same rows;
+    no fold that partial.json, next to it, gives a reason for has a row."""
     folds = pd.read_parquet(path)
     if list(folds.columns) != PER_FOLD:
         return [f"{path.name}: columns must be {PER_FOLD}"]
@@ -319,6 +366,10 @@ def per_fold_problems(data: dict, path: Path) -> list[str]:
         views = card_views(card_of(model_of(p["id"])))
         if p["id"] in by_id and summarize(by_id[p["id"]], expected, views) != {v: p.get(v) for v in VIEW_KEYS.values()}:
             out.append(f"{p['id']}: medians or fold rows differ from {path.name}")
+    for pid, entry in read_partial(partial_path(path)).items():
+        done = set(partial_folds(entry)) & set(zip(by_id[pid]["table"], by_id[pid]["fold"])) if pid in by_id else set()
+        if done:
+            out.append(f"partial.json: {pid} gives a reason for {len(done)} folds that have a result, e.g. {min(done)}")
     return out
 
 
@@ -335,7 +386,15 @@ def problems(data: dict) -> list[str]:
     ids = [p.get("id") for p in data["pipelines"]]
     if len(set(ids)) != len(ids):
         out.append("duplicate pipeline ids")
+    missing = {}  # per pipeline id, its well-formed ``missing``; the views below say what a malformed one lacks
     for p in data["pipelines"]:
+        m = p.get("missing", {})
+        if isinstance(m, dict) and all(p.get(view) and isinstance(c, dict) and c and set(c) <= set(REASONS)
+                                       and all(type(n) is int and n > 0 for n in c.values()) for view, c in m.items()):
+            missing[p.get("id")] = m
+        else:
+            out.append(f"{p.get('id')}: missing must map views with results to {{reason: fold rows}}, reasons from "
+                       f"{list(REASONS)}")
         tip = p.get("overlap_tip", "tip")
         if ({"overlap", "overlap_evidence", "overlap_tip"} & set(p)) and (
                 p.get("overlap") is not True or not URL.match(str(p.get("overlap_evidence")))
@@ -363,6 +422,10 @@ def problems(data: dict) -> list[str]:
                            f"{expected[view]}, mean <= 1]")
             elif view == "clf" and min(v[0], v[4]) < 0:
                 out.append(f"{p.get('id')} {view}: AUC below 0")
+            elif sum(missing.get(p.get("id"), {}).get(view, {}).values()) != v[3] - v[2]:
+                out.append(f"{p.get('id')} {view}: {v[3] - v[2]} folds without a result, "
+                           f"{sum(missing.get(p.get('id'), {}).get(view, {}).values())} with a reason in partial.json "
+                           f"({' or '.join(REASONS.values())}): they must be equal")
     return out
 
 
@@ -381,6 +444,8 @@ if __name__ == "__main__":
         if not found:  # no notes.json: no pipeline carries a note
             notes = read_notes(notes_path(args.check))
             found = notes_problems(notes, {p["id"] for p in data["pipelines"]}) or note_problems(data, notes)
+        if not found:  # no partial.json: no pipeline may miss a fold
+            found = missing_problems(data, read_partial(partial_path(args.check)))
         if not found and args.check.with_suffix(".parquet").exists():
             found = parquet_problems(data, args.check.with_suffix(".parquet"))
         if not found and per_fold_path(args.check).exists():
