@@ -15,7 +15,8 @@ since a pull request may only add packages.
 
 ``--lock`` regenerates env/requirements.txt with uv, the paper's full freeze (env/paper-freeze.txt)
 as constraints, except for a package env/requirements.in pins to another version (the maintainer's
-decision). ``--report`` resolves another requirements.in the same way, never building a package
+decision), and with env/overrides.txt replacing the bounds a package declares on another (the
+maintainer's decision, with its reason). ``--report`` resolves another requirements.in the same way, never building a package
 (git pins, which uv reads only by building them, are carried over unresolved), and prints for the
 maintainer the packages it adds and every existing version it changes; when that fails, it
 resolves again without the freeze and with the current pins of env/requirements.in loosened to bare
@@ -33,6 +34,8 @@ from pathlib import Path
 
 ENV = Path(__file__).resolve().parent.parent / "env"
 ENV_REQUIREMENTS, ENV_INPUT, FREEZE = ENV / "requirements.txt", ENV / "requirements.in", ENV / "paper-freeze.txt"
+# The maintainer's versions that replace a package's declared bounds, each with its reason (uv --overrides).
+OVERRIDES = ENV / "overrides.txt"
 UV_COMPILE = ["uv", "pip", "compile", "--python-version", "3.12", "--python-platform", "x86_64-manylinux_2_28",
               "--no-header", "--no-annotate", "--quiet"]
 # Left out of the lock: xgboost asks for NCCL built for CUDA 12, whose library is the same file as the
@@ -140,8 +143,9 @@ def compile_lock(requirements_in: Path, out: Path, freeze: bool = True, *extra: 
     constraints = ["-c", str(freeze_constraints(requirements_in, out.with_name("freeze.txt")))] if freeze else []
     excludes = out.with_name("excludes.txt")
     excludes.write_text("".join(name + "\n" for name in EXCLUDES))
-    return subprocess.run(UV_COMPILE + [str(requirements_in), *constraints, "--excludes", str(excludes), *extra,
-                                        "-o", str(out)], capture_output=True, text=True)
+    overrides = ["--overrides", str(OVERRIDES)] if OVERRIDES.exists() else []
+    return subprocess.run(UV_COMPILE + [str(requirements_in), *constraints, "--excludes", str(excludes), *overrides,
+                                        *extra, "-o", str(out)], capture_output=True, text=True)
 
 
 def lock() -> None:
