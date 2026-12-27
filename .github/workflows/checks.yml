@@ -11,8 +11,8 @@ name: Checks
 #   smoke test can take longer than the job allows, and it runs on the reference GPU on the
 #   cluster, as the dispatcher's first step after the merge. So does an API model (`hardware: api`):
 #   its endpoint and key never reach GitHub. The model is installed with
-#   env/requirements.txt as constraints, so every package, dependencies included, has the shared
-#   environment's version. Changed results files (RESULTS_FILES in strable_leaderboard/__init__.py)
+#   env/requirements.txt as constraints and env/overrides.txt as overrides (uv), so every package,
+#   dependencies included, has the shared environment's version. Changed results files (RESULTS_FILES in strable_leaderboard/__init__.py)
 #   are validated.
 on:
   pull_request:
@@ -87,11 +87,13 @@ jobs:
             echo "::group::$m"
             python -m venv "/tmp/env-$m"
             py="/tmp/env-$m/bin/python"
-            "$py" -m pip install --quiet pyyaml
+            "$py" -m pip install --quiet pyyaml uv==0.11.23
             if PYTHONPATH=. "$py" -m strable_leaderboard.check_requirements "models/$m"; then
               # The CPU build of torch (same version, +cpu): the CUDA build does not fit on the runner's disk.
-              "$py" -m pip install --quiet --extra-index-url https://download.pytorch.org/whl/cpu \
-                -c env/requirements.txt -e ".[smoke]" -r "models/$m/requirements.txt"
+              # uv, as scripts/lock_env.sh: env/overrides.txt replaces the bounds a package declares, which pip cannot.
+              "$py" -m uv pip install --python "$py" --quiet --index-strategy unsafe-best-match \
+                --extra-index-url https://download.pytorch.org/whl/cpu -c env/requirements.txt \
+                --overrides env/overrides.txt -e ".[smoke]" -r "models/$m/requirements.txt"
               hw=$("$py" -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["hardware"])' "models/$m/model.yaml")
               if [ "$hw" = gpu ] || [ "$hw" = api ]; then
                 echo "::notice::$m: $hw model, static checks only; its smoke test runs on our hardware after the merge"
