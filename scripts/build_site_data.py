@@ -24,8 +24,9 @@ computes the ranking and the Pareto front from this file.
 
 Partial runs: a pipeline whose view has fewer fold rows than expected is published only when
 site/partial.json, next to the JSON (``{"<pipeline id>": {"<reason>": {"<table>": [<outer folds>]}}}``, set by
-the maintainer), gives the reason of every missing fold: ``oom`` (out of GPU memory on the board's largest GPU)
-or ``time_limit`` (over the 7-day time limit). The pipeline then gets ``"missing"``, per view with missing folds,
+the maintainer), gives the reason of every missing fold: ``oom`` (out of GPU memory on the board's largest GPU),
+``time_limit`` (over the 7-day time limit) or ``not_finished`` (still running when the results are published; the
+next results release updates it). The pipeline then gets ``"missing"``, per view with missing folds,
 ``{"<reason>": <fold rows>}``, which the page shows with a "partial" tag, its share of fold rows and these
 reasons, and the Parquet file a ``missing_<reason>`` column per reason. ``--check`` refuses a view with fewer than
 MIN_COVERAGE (85%) of its fold rows, a view whose reasons do not add up to fold rows expected minus present, a
@@ -84,6 +85,7 @@ COLUMNS = {
     "fold_rows": "fold rows present; fewer than fold_rows_expected means a partial run, the missing_* columns say why",
     "missing_oom": "fold rows without a result because the pipeline ran out of GPU memory on the board's largest GPU",
     "missing_time_limit": "fold rows without a result because the run went over the 7-day time limit",
+    "missing_not_finished": "fold rows without a result yet: their run had not finished when this version was built",
     "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view; API models are "
                     "left out and never on it",
     "overlap": "true when the maintainer marked the pre-training data of the model, or of the encoder, as possibly "
@@ -425,7 +427,7 @@ def problems(data: dict) -> list[str]:
             elif sum(missing.get(p.get("id"), {}).get(view, {}).values()) != v[3] - v[2]:
                 out.append(f"{p.get('id')} {view}: {v[3] - v[2]} folds without a result, "
                            f"{sum(missing.get(p.get('id'), {}).get(view, {}).values())} with a reason in partial.json "
-                           f"({' or '.join(REASONS.values())}): they must be equal")
+                           f"({', '.join(REASONS.values())}): they must be equal")
     return out
 
 

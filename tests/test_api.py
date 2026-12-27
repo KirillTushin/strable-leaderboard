@@ -320,7 +320,7 @@ def test_api_rows_carry_one_api_version(tmp_path):
     for versions, problem in [(["v1"] * 3, None), (["v1", None, "v1"], "need the api_version"),
                               (["v1", "v2", "v1"], "api_version changed during the run: ['v1', 'v2']")]:
         rows.assign(api_version=versions).to_csv(path, index=False)
-        found = check(path, manifest)[0]
+        found = check(path, manifest, partial={})[0]
         assert (found == []) if problem is None else any(problem in p for p in found), found
     rows.drop(columns="api_version").to_csv(path, index=False)
-    assert any("need the api_version" in p for p in check(path, manifest)[0])
+    assert any("need the api_version" in p for p in check(path, manifest, partial={})[0])

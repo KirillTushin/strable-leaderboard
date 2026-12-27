@@ -59,9 +59,12 @@ def test_missing_folds_need_a_reason(tmp_path):
     assert any(line.endswith("both            4/6 folds, missing: 1 out of GPU memory, 1 over the 7-day time limit")
                for line in coverage)
     assert any(line.endswith("regression      2/3 folds, missing: 1 out of GPU memory") for line in coverage)
-    extra = {"tfidf+ridge": {"oom": {"r1": [1, 2]}, "time_limit": {"c1": [2]}}}  # r1 fold 1 has a result
-    assert check(path, MANIFEST, partial=extra)[0] == [
-        "tfidf+ridge: site/partial.json gives a reason for 1 folds that have a result or are not expected, e.g. r1 fold 1"]
+    running = {"tfidf+ridge": {"oom": {"r1": [2]}, "not_finished": {"c1": [2]}}}
+    problems, coverage = check(path, MANIFEST, partial=running)
+    assert problems == [] and any(line.endswith("4/6 folds, missing: 1 out of GPU memory, 1 not finished yet") for line in coverage)
+    finished = {"tfidf+ridge": {"oom": {"r1": [2]}, "not_finished": {"c1": [1, 2]}}}  # c1 fold 1 has finished: no reason
+    assert check(path, MANIFEST, partial=finished)[0] == [
+        "tfidf+ridge: site/partial.json gives a reason for 1 folds that have a result or are not expected, e.g. c1 fold 1"]
     for bad in [{"tfidf+ridge": {"other": {"r1": [2]}}}, {"tfidf+ridge": {"oom": {"x9": [2]}}},
                 {"tfidf+ridge": {"oom": {"r1": [3]}}}, {"tfidf+ridge": {"oom": {"r1": [True]}}},
                 {"tfidf+ridge": {"oom": {"r1": []}}}, {"tfidf+ridge": {}}, []]:

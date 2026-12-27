@@ -736,8 +736,8 @@ const README = 'https://github.com/gblayer/strable-leaderboard#submit-a-model'; 
 const OVERLAP_NAME = 'possible pre-training overlap';
 const OVERLAP_TIP = "Possible overlap between this model's pre-training data and STRABLE tables.";
 const API_NAME = 'API model';
-const REASONS = { oom: 'out of GPU memory', time_limit: 'over the 7-day time limit' };  // why a partial run lacks folds
-const PARTIAL_TIP = 'Pipelines with some folds without a result: out of GPU memory on the largest GPU, or over the 7-day time limit.';
+const REASONS = { oom: 'out of GPU memory', time_limit: 'over the 7-day time limit', not_finished: 'not finished yet' };  // why a partial run lacks folds
+const PARTIAL_TIP = 'Pipelines with some folds without a result: out of GPU memory on the largest GPU, over the 7-day time limit, or not finished yet.';
 const API_TIP = "Runs on the provider's servers, not verified";
 const API_PROVIDER = { 'ChakraTab (medium)': 'YHat Labs', 'TabPFN-4': 'Prior Labs', 'TabPFN-4-Plus': 'Prior Labs' };  // the name shown after "the provider" in the time's text
 const API_NOTE = { 'ChakraTab (medium)': 'ChakraTab: YHat-reported time + encoding', 'TabPFN-4': 'TabPFN-4: Prior Labs-reported time + encoding', 'TabPFN-4-Plus': 'TabPFN-4-Plus: Prior Labs-reported time' };  // under the table, for the models listed with their provider's time
@@ -842,7 +842,7 @@ const fmtT = (t) => fmtN(t) + ' s';
 const TAGS = [['e2e', 'end-to-end', (d) => d.kind === 'e2e'], ['tuned', 'tuned', (d) => d.tuned], ['partial', 'partial', (d) => d.incomplete]];
 const tagsOf = (d) => TAGS.filter((t) => t[2](d));
 /* A partial run's share of folds completed, rounded down (323 of 324 is 99%, never 100%), and why the others are
-   missing, e.g. "97% of the folds completed. Missing: 6 out of GPU memory, 1 over the 7-day time limit." */
+   missing, e.g. "96% of the folds completed. Missing: 6 out of GPU memory, 1 over the 7-day time limit, 6 not finished yet." */
 const partialText = (d) => Math.floor((100 * d.folds[0]) / d.folds[1]) + '% of the folds completed.' + (!d.missing ? '' :
   ' Missing: ' + Object.keys(REASONS).filter((r) => d.missing[r] > 0).map((r) => d.missing[r] + ' ' + REASONS[r]).join(', ') + '.');
 const tagEl = (cls, name) => el('span', 'tag ' + cls, name.toUpperCase());
@@ -1375,7 +1375,7 @@ const COLUMNS = {
   rank: 'position in the current order',
   pipeline: 'encoder + learner, or the learner alone for end-to-end pipelines',
   variant: 'default configuration, or tuned',
-  tags: 'end-to-end, tuned, partial (some folds without a result, out of GPU memory or over the 7-day time limit, with the share of folds completed and the reasons: its score and time are computed over the folds completed only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
+  tags: 'end-to-end, tuned, partial (some folds without a result, out of GPU memory, over the 7-day time limit or not finished yet, with the share of folds completed and the reasons: its score and time are computed over the folds completed only), possible pre-training overlap, API model (runs on its provider\'s servers; this leaderboard is a third party: the time is the one the provider reports, when it reports one, plus this leaderboard\'s encoding time)',
   median_score: { both: 'median over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification), as in the paper\'s Figure 4a',
     reg: 'median R² over the 76 regression tables x 3 outer folds (fewer for a partial run)', clf: 'median ROC-AUC over the 32 classification tables x 3 outer folds (fewer for a partial run)' },
   mean_score: { both: 'mean over all fold rows (108 tables x 3 outer folds; fewer for a partial run) of R² (regression) and ROC-AUC (classification); a fold where a pipeline fails (R² far below 0) pulls it down',
@@ -1598,7 +1598,7 @@ const TOUR = [
   { sel: '#ctl-api', block: 'center',
     text: "API. A small teal API pill, and a round marker on the plot, mark models that run on their provider's servers: this leaderboard is a third party, and their time is the one the provider reports, not verified here, plus this leaderboard's encoding time. Not in Pareto, the default, lists and plots them but computes the Pareto Front without them; In Pareto computes it with them; Hide leaves them out of the table and the plot." },
   { sel: '#ctl-partial', block: 'center',
-    text: 'Partial runs. A PARTIAL tag marks pipelines with some folds without a result, because they ran out of GPU memory on the largest GPU or went over the 7-day time limit; their score and time are computed over the folds completed. Show, the default, keeps them; Hide leaves them out of the table and the plot, and the Pareto Front is drawn again without them.' },
+    text: 'Partial runs. A PARTIAL tag marks pipelines with some folds without a result, because they ran out of GPU memory on the largest GPU, went over the 7-day time limit, or have not finished yet; their score and time are computed over the folds completed. Show, the default, keeps them; Hide leaves them out of the table and the plot, and the Pareto Front is drawn again without them.' },
   { sel: '#tbl-card', block: 'center', hot: 'contexttab',
     text: 'The table holds every pipeline ever run: scroll inside it. Tags mark end-to-end, tuned and partial rows (some folds without a result; hover PARTIAL for the share of folds completed and why the others are missing), ∩ marks models whose pre-training may overlap STRABLE, API those that run on their provider\'s servers, a star marks the Pareto Front, and hovering a row lights its point in the plot.' },
   { sel: '#plot-card', block: 'center', hot: 'tfidf+tabpfn-2.5',

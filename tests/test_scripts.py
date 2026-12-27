@@ -44,7 +44,8 @@ def _partial_board(tmp_path):
     pd.concat([full, tuned]).to_csv(results / "ridge.csv", index=False)
     (results / "versions.yaml").write_text("- version: v0.1.0\n  date: 2026-11-15\n  note: First version\n")
     clf = tuned[tuned["task"] != "regression"].iloc[0]
-    partial = {"tfidf+ridge:tuned": {"oom": {A_REGRESSION_TABLE: [0, 1, 2]}, "time_limit": {clf["table"]: [int(clf["fold"])]}}}
+    partial = {"tfidf+ridge:tuned": {"oom": {A_REGRESSION_TABLE: [0, 1]}, "time_limit": {clf["table"]: [int(clf["fold"])]},
+                                     "not_finished": {A_REGRESSION_TABLE: [2]}}}
     (tmp_path / "partial.json").write_text(json.dumps(partial))  # next to the output, like site/partial.json
     return results, partial
 
@@ -64,7 +65,8 @@ def test_build_site_data(tmp_path):
     assert t["id"] == "tfidf+ridge:tuned" and t["variant"] == "tuned" and "hw" not in t  # imported rows record no hardware
     assert t["reg"][1] > 0  # imported rows: their total run time
     assert t["reg"][2:4] == [225, 228] and t["clf"][2:4] == [95, 96]  # a table missing in reg, a score in clf: both partial
-    assert t["missing"] == {"both": {"oom": 3, "time_limit": 1}, "reg": {"oom": 3}, "clf": {"time_limit": 1}}
+    assert t["missing"] == {"both": {"oom": 2, "time_limit": 1, "not_finished": 1}, "reg": {"oom": 2, "not_finished": 1},
+                            "clf": {"time_limit": 1}}
     assert "missing" not in p and problems(data) == []
     low = json.loads(json.dumps(data))
     low["pipelines"][1]["reg"][2] = 193  # 193 of 228 fold rows: below 85%
@@ -72,7 +74,8 @@ def test_build_site_data(tmp_path):
     long = pd.read_parquet(tmp_path / "results.parquet")  # all views, one row per pipeline and view
     assert len(long) == 6 and set(long["view"]) == {"both", "reg", "clf"} and long["pareto_front"].dtype == bool
     row = long[(long["id"] == "tfidf+ridge:tuned") & (long["view"] == "both")].iloc[0]
-    assert (row["fold_rows"], row["missing_oom"], row["missing_time_limit"], row["fold_rows_expected"]) == (320, 3, 1, 324)
+    assert (row["fold_rows"], row["missing_oom"], row["missing_time_limit"], row["missing_not_finished"],
+            row["fold_rows_expected"]) == (320, 2, 1, 1, 324)
     assert parquet_problems(data, tmp_path / "results.parquet") == []
     folds = pd.read_parquet(tmp_path / "results_per_fold.parquet")  # one row per pipeline, table and fold with a score
     assert list(folds.columns) == PER_FOLD and len(folds) == 324 + 320
@@ -101,7 +104,7 @@ def test_build_site_data_partial(tmp_path):
     t = data["pipelines"][1]
     t["missing"]["both"] = {"oom": 3}  # 4 folds without a result, 3 with a reason
     assert problems(data) == ["tfidf+ridge:tuned both: 4 folds without a result, 3 with a reason in partial.json "
-                              "(out of GPU memory or over the 7-day time limit): they must be equal"]
+                              "(out of GPU memory, over the 7-day time limit, not finished yet): they must be equal"]
     for bad in [{"both": {"other": 4}}, {"both": {"oom": 0}}, {"both": {"oom": "3"}}, ["oom"]]:
         t["missing"] = bad
         assert any("missing must map views" in m for m in problems(data)), bad

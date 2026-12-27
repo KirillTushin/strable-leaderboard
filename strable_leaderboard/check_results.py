@@ -5,8 +5,10 @@
 One row per (encoder, variant, table, outer fold). Prints the problems found and the coverage
 per view (fold rows with a score out of those expected, and why the others are missing), and exits
 non-zero on any problem. A fold without a result is a problem unless ``site/partial.json`` gives its
-reason (REASONS: out of GPU memory on the board's largest GPU, or over the 7-day time limit); the board
-then shows the pipeline tagged "partial", with its share of folds completed and these reasons. A test
+reason (REASONS: out of GPU memory on the board's largest GPU, over the 7-day time limit, or not finished
+yet when the results are published); the board then shows the pipeline tagged "partial", with its share of
+folds completed and these reasons. A fold with a result must not keep a reason: a fold that finishes leaves
+partial.json in the results release that adds it. A test
 folder (``test-<name>``), which runs a few tasks and is never published, needs no reasons. The
 expected folds are those of the tasks of the model's card (one family when it lists only that family's).
 The dispatcher runs it before publishing and puts its output in the results pull request, which the Claude
@@ -35,7 +37,7 @@ from .splits import N_OUTER
 
 ROOT = Path(__file__).resolve().parent.parent
 # The only reasons a published pipeline may lack a fold, with the words the page and the coverage lines use.
-REASONS = {"oom": "out of GPU memory", "time_limit": "over the 7-day time limit"}
+REASONS = {"oom": "out of GPU memory", "time_limit": "over the 7-day time limit", "not_finished": "not finished yet"}
 SHAPE = '{"<reason>": {"<table>": [<outer folds>]}}'
 
 COLUMNS = ["model", "encoder", "variant", "table", "task", "fold", "score", "fit_s", "predict_s", "total_s", "n_train",
@@ -86,7 +88,8 @@ def card_tasks(model: str) -> set[str]:
 
 
 def missing_text(reasons: list[str]) -> str:
-    """e.g. "6 out of GPU memory, 1 over the 7-day time limit", from one reason (or None) per missing fold."""
+    """e.g. "6 out of GPU memory, 1 over the 7-day time limit, 6 not finished yet", from one reason (or None) per
+    missing fold."""
     return ", ".join(f"{reasons.count(r)} {REASONS[r] if r else 'without a reason'}"
                      for r in [*REASONS, None] if reasons.count(r))
 
