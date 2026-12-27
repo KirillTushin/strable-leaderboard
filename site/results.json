@@ -1,7 +1,11 @@
 {
- "version": "v0.1.35",
- "built": "2026-12-08",
+ "version": "v0.1.36",
+ "built": "2026-12-27",
  "history": [
+  {
+   "version": "v0.1.36",
+   "note": "Added EXAONE Tabular 1.0; partial runs show why folds are missing"
+  },
   {
    "version": "v0.1.35",
    "note": "Added TabSil 1.5 1.5"
@@ -892,6 +896,86 @@
    ]
   },
   {
+   "id": "qwen-3-8b-first30+exaone-tabular",
+   "enc": "Qwen-3-8B · first-30",
+   "lrn": "EXAONE Tabular",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA H100 NVL",
+   "both": [
+    0.8034,
+    48.1062,
+    306,
+    324,
+    0.7572
+   ],
+   "reg": [
+    0.7087,
+    43.4584,
+    210,
+    228,
+    0.7107
+   ],
+   "clf": [
+    0.8858,
+    105.5129,
+    96,
+    96,
+    0.859
+   ],
+   "missing": {
+    "both": {
+     "oom": 6,
+     "not_finished": 12
+    },
+    "reg": {
+     "oom": 6,
+     "not_finished": 12
+    }
+   }
+  },
+  {
+   "id": "tfidf+exaone-tabular",
+   "enc": "Tf-Idf",
+   "lrn": "EXAONE Tabular",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA H100 NVL",
+   "both": [
+    0.7941,
+    2.7657,
+    311,
+    324,
+    0.7544
+   ],
+   "reg": [
+    0.7022,
+    4.2823,
+    215,
+    228,
+    0.7054
+   ],
+   "clf": [
+    0.8929,
+    1.6817,
+    96,
+    96,
+    0.8642
+   ],
+   "missing": {
+    "both": {
+     "oom": 6,
+     "time_limit": 1,
+     "not_finished": 6
+    },
+    "reg": {
+     "oom": 6,
+     "time_limit": 1,
+     "not_finished": 6
+    }
+   }
+  },
+  {
    "id": "e5-small-v2-pca30+extratrees",
    "enc": "E5-small-v2 · PCA-30",
    "lrn": "ExtraTrees",
@@ -1490,7 +1574,15 @@
     96,
     96,
     0.869
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "tile-1b+inpriora",
@@ -1519,7 +1611,15 @@
     96,
     96,
     0.8648
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "tile-70b+inpriora",
@@ -1548,7 +1648,15 @@
     96,
     96,
     0.8729
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "tile-gemma-12b+inpriora",
@@ -1577,7 +1685,15 @@
     96,
     96,
     0.8688
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "tile-gemma-1b+inpriora",
@@ -1606,7 +1722,15 @@
     96,
     96,
     0.8635
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "case+kumo-tabular",
@@ -3330,7 +3454,15 @@
     96,
     96,
     0.8674
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "minilm-l6-v2-pca30+tabfm",
@@ -3359,7 +3491,15 @@
     96,
     96,
     0.8698
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "qwen-3-8b-first30+tabfm",
@@ -3388,7 +3528,15 @@
     96,
     96,
     0.8698
-   ]
+   ],
+   "missing": {
+    "both": {
+     "oom": 3
+    },
+    "reg": {
+     "oom": 3
+    }
+   }
   },
   {
    "id": "tfidf+tabfm",

@@ -8099,6 +8099,623 @@ contexttab,,ConTextTab,default,workforce-demographics-wide,regression,2,0.857925
 contexttab,,ConTextTab,default,yelp_business,multiclass,0,0.7391542518134854,1366.8311,75000,18.224414666666668,True,False
 contexttab,,ConTextTab,default,yelp_business,multiclass,1,0.7427553806909205,702.6813000000001,75000,9.369084,True,False
 contexttab,,ConTextTab,default,yelp_business,multiclass,2,0.7394479724555099,1340.1699,75000,17.868932,True,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,0,0.7132555754338832,49.6545,1976,25.128795546558703,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,1,0.7212738676085328,49.6216,1976,25.112145748987853,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,2,0.6801907482886571,48.8549,1976,24.724139676113364,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,0,0.65677482000819,16.0189,5672,2.824206629055007,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,1,0.6705986711776977,16.3724,5672,2.8865303244005642,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,2,0.6540262098116281,16.093,5672,2.8372708039492243,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,animalandveterinary-event,binary,0,0.8027281746031746,643.8166,1345,478.67405204460965,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,animalandveterinary-event,binary,1,0.8092077727952167,644.5699,1345,479.234126394052,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,animalandveterinary-event,binary,2,0.8093672147483806,644.4186,1345,479.1216356877323,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,antenna-structure-registration,regression,0,0.6792131896890208,1638.4778,17633,92.92110247830772,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,antenna-structure-registration,regression,1,0.6587294112143147,1641.5966,17633,93.09797538705836,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,antenna-structure-registration,regression,2,0.6859179238127942,1641.7186,17633,93.10489423240514,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,beer-ratings,regression,0,0.6162441262363183,278.0457,3197,86.97081639036597,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,beer-ratings,regression,1,0.6354469758213804,278.9521,3197,87.25433218642476,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,beer-ratings,regression,2,0.6395259420101325,279.033,3197,87.27963715983736,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,broadband-availability,regression,0,0.449925558271078,99.8494,3219,31.018763591177386,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,broadband-availability,regression,1,0.4219478529009116,99.9082,3219,31.037030133581855,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,broadband-availability,regression,2,0.4281682998885637,99.0806,3219,30.779931655793725,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,california-houses,regression,0,0.7203043208807518,58632.3923,44913,1305.4659519515508,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,california-houses,regression,1,0.7430838552452814,58534.0784,44913,1303.276966579832,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,california-houses,regression,2,0.8333953885473712,58626.6951,44913,1305.3391022643777,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,child-adult-healthcare-quality,regression,0,0.930632417167654,774.271,29367,26.36534205060101,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,child-adult-healthcare-quality,regression,1,0.9343445157393918,774.4303,29367,26.37076650662308,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,child-adult-healthcare-quality,regression,2,0.9367774771242052,774.2148,29367,26.363428337930326,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,china-overseas-finance-inventory,regression,0,0.6441084765784337,52.6265,550,95.68454545454546,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,china-overseas-finance-inventory,regression,1,0.6697445749423312,53.0125,550,96.38636363636364,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,china-overseas-finance-inventory,regression,2,0.6596609211764561,52.605,550,95.64545454545453,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,0,0.7412064909949665,72.6839,2789,26.06091789171746,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,1,0.7543680616847068,72.0003,2789,25.81581211903908,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,2,0.755972723144519,72.6339,2789,26.042990319110793,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,clear-corpus,regression,0,0.66022825410654,1219.1064,4724,258.0665537679932,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,clear-corpus,regression,1,0.6462156166439419,1218.9824,4724,258.0403048264183,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,clear-corpus,regression,2,0.6619590638908286,1219.1052,4724,258.06629974597803,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cohort-default-rate,binary,0,0.9074931833962776,209.9467,4700,44.669510638297865,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cohort-default-rate,binary,1,0.9138460455952716,209.9439,4700,44.66891489361702,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cohort-default-rate,binary,2,0.8959755146776345,209.9221,4700,44.66427659574468,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-creditcard-marketing,regression,0,0.7074795672310965,54.4655,6283,8.668709215342988,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-creditcard-marketing,regression,1,0.7093065367549152,54.522,6283,8.677701734840044,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-creditcard-marketing,regression,2,0.6778210253581662,54.6008,6283,8.690243514244788,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-deposit-product-marketing,regression,0,0.8361341726678055,65.1119,1359,47.91162619573216,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-deposit-product-marketing,regression,1,0.8006914096168798,64.6324,1359,47.55879323031641,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,college-deposit-product-marketing,regression,2,0.894339777503919,64.7195,1359,47.62288447387785,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,colleges-and-universities,regression,0,0.5926403979212214,641.8194,6128,104.73554177545691,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,colleges-and-universities,regression,1,0.5467879026419212,642.054,6128,104.77382506527415,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,colleges-and-universities,regression,2,0.5521727370096993,642.2086,6128,104.7990535248042,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,commitments-in-trust-funds,regression,0,0.651704776883216,1826.5575,41243,44.28769730620954,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,commitments-in-trust-funds,regression,1,0.6489000290317518,1808.5065,41243,43.850023034211866,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,commitments-in-trust-funds,regression,2,0.643345315986884,1826.3081,41243,44.28165021943117,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,community-banking_wide,regression,0,0.5731822555063589,298.1743,5253,56.76266895107558,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,community-banking_wide,regression,1,0.5776676952749713,298.1843,5253,56.76457262516657,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,community-banking_wide,regression,2,0.5790497974899529,297.9329,5253,56.71671425851894,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,conflict-events_wide,regression,0,0.8330767807780808,21.1002,1520,13.88171052631579,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,conflict-events_wide,regression,1,0.8352121540526691,21.3181,1520,14.025065789473686,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,conflict-events_wide,regression,2,0.8163608319331183,20.6327,1520,13.574144736842104,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,0,0.7345493199666437,10.6116,2990,3.549030100334448,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,1,0.7372834132893287,10.6199,2990,3.5518060200668895,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,2,0.7405918243360721,10.6111,2990,3.5488628762541805,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,0,0.1864033367811982,137.5115,3295,41.73338391502276,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,1,0.2305181987395685,137.298,3295,41.66858877086495,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,2,0.1780283584969431,137.2396,3295,41.65086494688922,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cosmetic-event,multiclass,0,0.8691147801386441,1260.8365,75000,16.811153333333333,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cosmetic-event,multiclass,1,0.8670037509165812,1262.6899,75000,16.835865333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,cosmetic-event,multiclass,2,0.8674388517092559,1263.4486,75000,16.845981333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,covid-clinical-trials,regression,0,0.7196186666889084,1203.5719,4227,284.7343032883842,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,covid-clinical-trials,regression,1,0.7048054169083208,1203.3842,4227,284.68989827300686,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,covid-clinical-trials,regression,2,0.700621261158227,1202.4542,4227,284.4698840785427,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-classification,multiclass,0,0.9409123606194226,261.8986,6522,40.156179086169885,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-classification,multiclass,1,0.9408247201605412,261.9635,6522,40.16613002146581,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-classification,multiclass,2,0.9265622179264336,261.9171,6522,40.15901563937443,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-covid19serology,binary,0,0.9999327435589992,19.4316,13420,1.4479582712369599,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-covid19serology,binary,1,0.9999662354547882,18.3279,13420,1.365715350223547,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-covid19serology,binary,2,0.999753065266362,19.4649,13420,1.4504396423248882,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-pma,binary,0,0.9856395629428004,995.1988,54636,18.21507430997877,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-pma,binary,1,0.98545337722176,995.4865,54636,18.220340068819095,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,device-pma,binary,2,0.9852398869250084,995.4934,54636,18.2204663591771,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,disbursements-in-trust-funds,regression,0,0.6560031380555318,2597.872,75000,34.63829333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,disbursements-in-trust-funds,regression,1,0.6339574175950238,2595.5011,75000,34.606681333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,disbursements-in-trust-funds,regression,2,0.645551038380566,2595.8821,75000,34.611761333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,discretionary-grant,regression,0,0.9464994139732694,1197.1655,13218,90.57085035557573,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,discretionary-grant,regression,1,0.94752696079384,1196.7503,13218,90.53943864427295,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,discretionary-grant,regression,2,0.9404490944417724,1195.0527,13218,90.41100771674988,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-drugsfda,binary,0,0.91062247246749,6713.2805,27075,247.9512650046168,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-drugsfda,binary,1,0.9137392558790688,6713.0321,27075,247.94209048938137,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-drugsfda,binary,2,0.908024300103282,6713.954,27075,247.97614035087716,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-enforcement,multiclass,0,0.8924536752744379,1864.0317,4504,413.8613898756661,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-enforcement,multiclass,1,0.8802423475549296,1864.0059,4504,413.85566163410306,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-enforcement,multiclass,2,0.9004781857521807,1863.8649,4504,413.8243561278863,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-ndc,multiclass,0,0.9894679406434868,235.3399,583,403.6704974271012,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-ndc,multiclass,1,0.9898587739732658,234.7619,583,402.6790737564323,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-ndc,multiclass,2,0.9968153695102098,234.6541,583,402.49416809605486,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-shortages,multiclass,0,0.865558356971834,443.272,1180,375.65423728813556,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-shortages,multiclass,1,0.8804062476823931,443.2186,1180,375.6089830508474,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,drug-shortages,multiclass,2,0.8539808674823629,443.2992,1180,375.6772881355932,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-generating-plants,regression,0,0.8320790277641732,540.3277,8849,61.06087693524693,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-generating-plants,regression,1,0.8861603604723638,540.5548,8849,61.08654085207368,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-generating-plants,regression,2,0.8525662806058172,540.5868,8849,61.09015707989604,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-retail-service-territories,regression,0,0.8800195834509357,142.7754,2909,49.08057751804744,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-retail-service-territories,regression,1,0.8967500239706535,142.7661,2909,49.07738054314197,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,electric-retail-service-territories,regression,2,0.8747315834511178,142.8447,2909,49.10440013750429,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,external-clinician-dashboard,regression,0,0.8416909053617975,535.1508,28399,18.844001549350327,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,external-clinician-dashboard,regression,1,0.8468181389101175,537.7544,28399,18.935680833832176,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,external-clinician-dashboard,regression,2,0.8513262365359996,539.3158,28399,18.9906616430156,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,0,0.2950750543781448,67.4284,16630,4.054624173180998,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,1,0.3153190956658485,67.2509,16630,4.0439506915213475,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,2,0.275510463830484,67.0531,16630,4.032056524353578,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,0,0.5139384748162217,37.6271,12875,2.922493203883495,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,1,0.4910581133598322,36.577,12875,2.8409320388349513,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,2,0.5466228926952874,37.5401,12875,2.9157359223300974,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,0,0.6265397069144119,66.992,14750,4.541830508474577,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,1,0.6348151256364876,67.0918,14750,4.548596610169492,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,2,0.6182631236994098,67.0668,14750,4.546901694915254,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-management,regression,0,0.959734556887304,62.9289,15511,4.057049835600541,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-management,regression,1,0.9724661837066156,63.0252,15511,4.06325833279608,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-management,regression,2,0.9584566444457744,63.1261,15511,4.069763393720585,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-product-complaint,multiclass,0,0.9158534420634868,3535.9638,75000,47.146184,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-product-complaint,multiclass,1,0.9161983002795788,3536.3879,75000,47.15183866666667,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,financial-product-complaint,multiclass,2,0.9247180778597645,3536.8357,75000,47.15780933333333,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,first-time-nadac-rates,regression,0,0.8798200878336875,32.6699,1130,28.91141592920354,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,first-time-nadac-rates,regression,1,0.8793034082928133,32.7159,1130,28.952123893805307,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,first-time-nadac-rates,regression,2,0.8938624629284255,33.7483,1130,29.865752212389378,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-enforcement,multiclass,0,0.8445667196731949,2546.2203,7654,332.66531225503,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-enforcement,multiclass,1,0.8272794407045048,2546.1564,7654,332.656963679122,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-enforcement,multiclass,2,0.8342230339256983,2546.1205,7654,332.65227332113926,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-event,multiclass,0,0.7618413937563356,2549.6337,23713,107.52050352127524,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-event,multiclass,1,0.757735782388265,2549.798,23713,107.52743221018007,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-event,multiclass,2,0.7513100027699325,2550.5912,23713,107.56088221650572,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-prices_wide,regression,0,0.9618514076697487,900.4096,50443,17.850040639930217,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-prices_wide,regression,1,0.9619718570377114,901.8135,50443,17.877872053605056,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,food-prices_wide,regression,2,0.9625045594489906,902.391,50443,17.889320619312887,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-funding,regression,0,0.8249405642819644,636.8271,13153,48.416870675891424,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-funding,regression,1,0.8361407940076488,635.2997,13153,48.300745077168706,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-funding,regression,2,0.8100698998980065,635.463,13153,48.3131604957044,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-requirement-and-funding,regression,0,0.8728380437735406,32.9428,7009,4.700071336852618,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-requirement-and-funding,regression,1,0.8895699436307973,32.922,7009,4.697103723783706,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,fts-requirement-and-funding,regression,2,0.8968441396040362,32.6989,7009,4.665273220145528,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,gainful-employment,regression,0,0.8479775329302159,85.3143,8637,9.87777005904828,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,gainful-employment,regression,1,0.858247766141448,85.0055,8637,9.8420169040176,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,gainful-employment,regression,2,0.85492932251813,85.0012,8637,9.841519045965034,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-dams-database,regression,0,0.846715362034548,131.9674,3978,33.17430869783811,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-dams-database,regression,1,0.8453398777696294,131.7217,3978,33.112543991955754,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-dams-database,regression,2,0.881226766379666,131.3751,3978,33.02541478129714,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-power-plant,regression,0,0.7901562603874621,1908.1493,34936,54.61842512021983,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-power-plant,regression,1,0.7873441569724837,1907.9406,34936,54.6124513395924,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,global-power-plant,regression,2,0.7883858218547807,1903.2188,34936,54.477295626288075,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,grant,regression,0,0.9384414144058304,2025.2872,22424,90.31783803068141,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,grant,regression,1,0.943922275572795,2025.3474,22424,90.32052265429898,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,grant,regression,2,0.9450554571240964,2024.5267,22424,90.28392347484836,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,health-professional-shortage-areas,regression,0,0.8552001460071348,694.6185,9691,71.6766587555464,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,health-professional-shortage-areas,regression,1,0.8556903140457472,695.7016,9691,71.78842224744608,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,health-professional-shortage-areas,regression,2,0.8565983812679145,695.3405,9691,71.75116087091115,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historic-perimeters-wildfires,regression,0,0.4805379179077091,1555.5113,23776,65.42359101615074,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historic-perimeters-wildfires,regression,1,0.4835807982877952,1582.363,23776,66.55295255720054,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historic-perimeters-wildfires,regression,2,0.4772854346355906,1582.3816,23776,66.55373485868103,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-earthquake-locations,multiclass,0,0.8744268126260546,1510.4581,3998,377.8034267133567,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-earthquake-locations,multiclass,1,0.8914896219553037,1510.5054,3998,377.8152576288144,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-earthquake-locations,multiclass,2,0.8835586535772735,1510.492,3998,377.8119059529765,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-volcanic-locations,multiclass,0,0.8136110884101582,85.0154,603,140.98739635157546,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-volcanic-locations,multiclass,1,0.8271752251281624,84.9773,603,140.92421227197346,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,historical-volcanic-locations,multiclass,2,0.7974772972790545,84.9534,603,140.88457711442786,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hospitals,regression,0,0.6036465141514074,640.9426,7883,81.30693898262082,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hospitals,regression,1,0.6289046662745905,640.6798,7883,81.27360142077889,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hospitals,regression,2,0.6337537366932591,640.2595,7883,81.22028415577826,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hypertension-control-wide,binary,0,0.6322433774834437,149.3166,1363,109.54996331621423,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hypertension-control-wide,binary,1,0.5947587719298246,148.5394,1363,108.97975055025678,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,hypertension-control-wide,binary,2,0.6017310340305555,149.3185,1363,109.55135730007338,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,0,0.6843530616799474,269.5559,9331,28.888211338548924,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,1,0.7149483089370954,270.5066,9331,28.990097524381092,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,2,0.6801188688683206,270.3286,9331,28.971021326760262,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,0,0.6695324266429766,255.1086,7766,32.84942055112027,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,1,0.6678638804652777,254.9879,7766,32.83387844450168,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,2,0.6796456679654246,255.0552,7766,32.842544424414115,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-advisory-services-projects,regression,0,0.443623949558584,81.1467,1885,43.04864721485411,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-advisory-services-projects,regression,1,0.4188215878990415,81.1807,1885,43.066684350132626,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-advisory-services-projects,regression,2,0.4196462643935877,81.1714,1885,43.06175066312998,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-investment-service-projects,regression,0,0.6458911347958706,346.6925,6328,54.787057522123895,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-investment-service-projects,regression,1,0.6300374498030173,346.3167,6328,54.72767067003793,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ifc-investment-service-projects,regression,2,0.6555975958952311,346.4537,6328,54.749320480404556,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-entity,regression,0,0.537258259512186,1459.9235,31448,46.423413253625036,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-entity,regression,1,0.5758707301726795,1459.1659,31448,46.399322691427116,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-entity,regression,2,0.5688686830675291,1461.3544,31448,46.46891376240142,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-project,regression,0,0.5792342143714415,929.8766,32327,28.76470442664027,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-project,regression,1,0.5343185034646122,935.899,32327,28.951000711479566,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,industry-payments-project,regression,2,0.5735306946725207,928.9966,32327,28.737482599684473,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,insurance-company-complaints,regression,0,0.5949637002490767,67.9776,14509,4.685202288234889,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,insurance-company-complaints,regression,1,0.5607436359915701,68.0109,14509,4.68749741539734,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,insurance-company-complaints,regression,2,0.6134767388373441,68.2352,14509,4.702956785443518,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,journal-ranking_wide,regression,0,0.874589886849873,2472.0425,31136,79.39499293422406,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,journal-ranking_wide,regression,1,0.8683678063520358,2472.4467,31136,79.40797469167522,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,journal-ranking_wide,regression,2,0.8732704448732888,2471.9729,31136,79.39275757965058,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,kickstarter-projects,binary,0,0.9090838071206924,4459.1753,75000,59.45567066666667,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,kickstarter-projects,binary,1,0.91081103970889,4459.0462,75000,59.453949333333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,kickstarter-projects,binary,2,0.9018267649420776,4459.3561,75000,59.45808133333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,lending-club-loan,binary,0,0.7259310512260257,4816.7752,38577,124.86132151281852,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,lending-club-loan,binary,1,0.7103000527855902,4816.589,38577,124.85649480260258,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,lending-club-loan,binary,2,0.7163407413706043,4816.5894,38577,124.85650517147523,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-government-renewable-action,regression,0,0.784679296270498,134.8986,1333,101.1992498124531,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-government-renewable-action,regression,1,0.794954473377083,134.6779,1333,101.03368342085521,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-government-renewable-action,regression,2,0.8088220910520505,135.0702,1333,101.32798199549887,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-law-enforcements,regression,0,0.7918919990187829,958.5427,16159,59.31943189553809,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-law-enforcements,regression,1,0.7996699319178765,964.0438,16159,59.65986756606226,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,local-law-enforcements,regression,2,0.8040032657142637,964.0078,16159,59.657639705427314,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,managed-care-enrollment,regression,0,0.8571897868664398,138.3583,2726,50.75506236243581,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,managed-care-enrollment,regression,1,0.8476428952572747,138.4119,2726,50.77472487160675,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,managed-care-enrollment,regression,2,0.8601140425196637,138.4279,2726,50.78059427732941,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,media-ranking_wide,regression,0,0.4200595026942846,122.3421,6009,20.359810284573143,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,media-ranking_wide,regression,1,0.4159501308485597,122.3475,6009,20.360708936595106,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,media-ranking_wide,regression,2,0.3777327903897028,122.3743,6009,20.365168913296724,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medically-underserved-areas-populations,regression,0,0.6757998429890746,174.0556,3882,44.83657908294693,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medically-underserved-areas-populations,regression,1,0.7081891427349165,174.4524,3882,44.93879443585781,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medically-underserved-areas-populations,regression,2,0.739749703097845,174.1407,3882,44.85850077279753,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medicines,binary,0,0.8665394792345745,508.6095,2559,198.75322391559203,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medicines,binary,1,0.859342843629763,508.5797,2559,198.74157874169597,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,medicines,binary,2,0.8487753539992346,508.5084,2559,198.7137162954279,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mercari,regression,0,0.5399344671642801,5157.4059,75000,68.765412,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mercari,regression,1,0.5424689085573158,5156.5657,75000,68.75420933333334,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mercari,regression,2,0.5319272369009517,5156.9284,75000,68.75904533333332,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,meta-critic_whisky,regression,0,0.566842623797164,31.2502,1812,17.2462472406181,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,meta-critic_whisky,regression,1,0.5717509996271628,31.2623,1812,17.252924944812364,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,meta-critic_whisky,regression,2,0.5534770865550355,31.2545,1812,17.248620309050775,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,michelin-ratings,multiclass,0,0.8910964347774456,1921.4489,18839,101.9931471946494,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,michelin-ratings,multiclass,1,0.8949433991941271,1921.5304,18839,101.99747332660971,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,michelin-ratings,multiclass,2,0.8914851040840839,1921.4258,18839,101.99192101491586,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,miga-issued-projects,regression,0,0.4414580746626533,13.55,619,21.890145395799678,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,miga-issued-projects,regression,1,0.4703905249085913,13.8268,619,22.337318255250405,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,miga-issued-projects,regression,2,0.6046770695424893,13.4862,619,21.78707592891761,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mlr-summary-reports,regression,0,0.3732722038825674,81.3831,1665,48.87873873873873,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mlr-summary-reports,regression,1,0.3873299804176061,81.6626,1665,49.0466066066066,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mlr-summary-reports,regression,2,0.4994305928828748,81.3006,1665,48.829189189189194,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mobile-home-parks,multiclass,0,0.8786375391867352,1618.1566,56094,28.847231432951833,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mobile-home-parks,multiclass,1,0.8850505573467032,1618.2584,56094,28.84904624380504,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,mobile-home-parks,multiclass,2,0.8791286462560924,1616.8106,56094,28.82323599671979,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,museums,regression,0,0.602544149206159,2222.3357,20351,109.20031939462434,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,museums,regression,1,0.6087112253461517,2213.9616,20351,108.78883592943836,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,museums,regression,2,0.5983965378656728,2226.8911,20351,109.42416097489065,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,0,0.9050003339290744,137.7565,8947,15.39694869788756,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,1,0.9096431705646274,137.851,8947,15.407510897507544,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,2,0.9118619114776212,137.8825,8947,15.411031630714206,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,oil-natural-gas-platform,regression,0,0.9325224890312604,490.7336,7137,68.75908645088974,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,oil-natural-gas-platform,regression,1,0.9439036757166636,490.2804,7137,68.69558638083228,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,oil-natural-gas-platform,regression,2,0.9578851259802642,491.0447,7137,68.80267619447947,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,orphan-designations,binary,0,0.9393139545332015,250.2152,3083,81.15964969185859,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,orphan-designations,binary,1,0.944054354528719,250.2327,3083,81.16532598118715,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,orphan-designations,binary,2,0.9470346431565568,250.2304,3083,81.16457995458968,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,osha-accidents,binary,0,0.6059588254593176,663.0864,4847,136.80346606148134,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,osha-accidents,binary,1,0.5830741469816273,662.9814,4847,136.78180317722303,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,osha-accidents,binary,2,0.5752837734807357,662.7243,4847,136.7287600577677,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,0,0.9289951552569038,465.1621,3056,152.21272905759162,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,1,0.912051991464246,465.1358,3056,152.2041230366492,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,2,0.9431425514951906,465.1302,3056,152.2022905759162,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,pol-terminal,regression,0,0.2813539278845204,263.925,2091,126.21951219512195,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,pol-terminal,regression,1,0.3586707484582647,264.1525,2091,126.32831181252988,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,pol-terminal,regression,2,0.3577175018190941,263.8336,2091,126.17580105212816,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,power-plants,regression,0,0.9225257368615636,895.0957,23093,38.76047720088338,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,power-plants,regression,1,0.9219533018167804,918.2394,23093,39.76267267137228,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,power-plants,regression,2,0.9276774286277804,913.366,23093,39.551639024812715,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prepaid-financial-product,binary,0,0.974676724137931,344.8149,3336,103.36178057553957,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prepaid-financial-product,binary,1,0.9751763322884012,344.7919,3336,103.3548860911271,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prepaid-financial-product,binary,2,0.9708091032044804,345.294,3336,103.50539568345324,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prison-boundaries,regression,0,0.8334566800890885,303.2695,3755,80.76418109187749,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prison-boundaries,regression,1,0.8318310107736892,303.5547,3755,80.84013315579229,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,prison-boundaries,regression,2,0.8383869537994446,302.8032,3755,80.64,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ramen-ratings,multiclass,0,0.7094748124727027,74.2981,5006,14.841809828206154,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ramen-ratings,multiclass,1,0.7169346757118958,74.6388,5006,14.909868158210148,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,ramen-ratings,multiclass,2,0.7112782032362319,74.4872,5006,14.879584498601679,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasff_window,multiclass,0,0.9404005752709134,950.4931,25702,36.9812893938215,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasff_window,multiclass,1,0.934361852563375,951.7361,25702,37.02965138899696,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasff_window,multiclass,2,0.9394820782537828,950.6393,25702,36.986977667107624,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasnf_notification_list,binary,0,0.9013028433736976,11569.4237,42186,274.247942445361,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasnf_notification_list,binary,1,0.8935442545436114,11571.1554,42186,274.2889916085905,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,rasnf_notification_list,binary,2,0.8864601471140788,11568.0626,42186,274.21567818707626,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,0,0.5722418766192519,213.6423,7390,28.90964817320704,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,1,0.6075840977168194,214.9032,7390,29.080270635994587,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,2,0.5972042345282398,213.9981,7390,28.95779431664411,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,summary-of-deposit_wide,regression,0,0.6048433796682193,292.5593,4546,64.35532336119667,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,summary-of-deposit_wide,regression,1,0.6162533442879072,295.3214,4546,64.96291245050594,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,summary-of-deposit_wide,regression,2,0.584663200379973,294.1184,4546,64.69828420589529,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tax-incentives,regression,0,0.9603675367311216,8.6787,908,9.558039647577091,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tax-incentives,regression,1,0.8917535327217505,10.3213,908,11.367070484581498,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tax-incentives,regression,2,0.9512405241106724,9.263,908,10.201541850220263,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,terms-cc-plans,regression,0,0.908312066809248,84.3651,9486,8.893643263757115,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,terms-cc-plans,regression,1,0.9071427853701584,85.2414,9486,8.986021505376344,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,terms-cc-plans,regression,2,0.9182949210185892,85.7942,9486,9.044296858528359,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tobacco-problem,multiclass,0,0.7903438754484405,8.8749,1314,6.754109589041096,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tobacco-problem,multiclass,1,0.7877304051209045,9.2003,1314,7.001750380517504,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,tobacco-problem,multiclass,2,0.767294512508288,8.5318,1314,6.492998477929985,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,0,0.5794326607726568,141.4097,7826,18.069217991311014,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,1,0.5526730977437302,142.0988,7826,18.157270636340403,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,2,0.5889199425475643,141.9131,7826,18.13354203935599,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,transmission-lines,multiclass,0,0.9572277220868588,188.8045,75000,2.517393333333333,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,transmission-lines,multiclass,1,0.9546520410894,195.3425,75000,2.604566666666667,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,transmission-lines,multiclass,2,0.9575265670700364,192.2153,75000,2.562870666666667,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,us-school-bus-fleet,regression,0,0.9286766236421412,869.6588,17011,51.12332020457351,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,us-school-bus-fleet,regression,1,0.9187867875758096,875.5243,17011,51.468126506378226,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,us-school-bus-fleet,regression,2,0.9272753447713104,870.3128,17011,51.161765916171895,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,vehicles,regression,0,0.956327088861836,35.7326,1238,28.863166397415185,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,vehicles,regression,1,0.9290123864443892,34.2525,1238,27.667609046849755,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,vehicles,regression,2,0.9659731271007468,32.6527,1238,26.375363489499193,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,wine-dataset,regression,0,0.7635323978058498,208.3672,1290,161.52496124031006,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,wine-dataset,regression,1,0.7517871035568628,207.9593,1290,161.2087596899225,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,wine-dataset,regression,2,0.7654729491098762,208.4402,1290,161.58155038759688,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,workforce-demographics-wide,regression,0,0.8942490733574031,14.9673,1588,9.425251889168765,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,workforce-demographics-wide,regression,1,0.8886622331490542,14.2946,1588,9.001637279596977,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,workforce-demographics-wide,regression,2,0.8659889795170392,14.6587,1588,9.230919395465994,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,yelp_business,multiclass,0,0.7865570661552383,12883.3767,75000,171.77835600000003,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,yelp_business,multiclass,1,0.7883847030120522,12889.07,75000,171.85426666666666,False,False
+qwen-3-8b-first30+exaone-tabular,Qwen-3-8B · first-30,EXAONE Tabular,default,yelp_business,multiclass,2,0.7863827880065638,12881.8678,75000,171.75823733333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,0,0.6781534656821251,2.9613,1976,1.4986336032388665,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,1,0.7123238064969695,3.7936,1976,1.919838056680162,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aca-federal-upper-limits-wide,regression,2,0.6734079903897768,3.8948,1976,1.9710526315789472,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,0,0.6599535670123595,7.4278,5672,1.309555712270804,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,1,0.6734493447644824,7.3196,5672,1.2904795486600849,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,aijob_ai-ml-ds-salaries,regression,2,0.6472267714751404,6.8472,5672,1.2071932299012693,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,animalandveterinary-event,binary,0,0.7915277777777777,2.9701,1345,2.2082527881040894,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,animalandveterinary-event,binary,1,0.8194818136522174,3.1033,1345,2.3072862453531595,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,animalandveterinary-event,binary,2,0.8420428500249129,2.9748,1345,2.211747211895911,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,antenna-structure-registration,regression,0,0.6797855604912799,188.727,17633,10.703056768558952,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,antenna-structure-registration,regression,1,0.6606272131328261,187.6508,17633,10.6420234787047,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,antenna-structure-registration,regression,2,0.6757059424732704,185.2379,17633,10.505183462825384,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,beer-ratings,regression,0,0.5993562718783302,7.0576,3197,2.2075695964967155,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,beer-ratings,regression,1,0.6202002795417116,7.1044,3197,2.222208320300281,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,beer-ratings,regression,2,0.624404312093108,7.453,3197,2.3312480450422273,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,broadband-availability,regression,0,0.4455579267861423,6.0351,3219,1.8748369058713887,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,broadband-availability,regression,1,0.4202612978274426,6.6966,3219,2.0803355079217147,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,broadband-availability,regression,2,0.4206203174273787,6.2102,3219,1.929232680956819,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,california-houses,regression,0,0.7214961832869415,40299.3359,44913,897.2755304700197,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,california-houses,regression,1,0.7414578923333817,41520.8141,44913,924.4720704473093,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,california-houses,regression,2,0.831486698478456,41422.516,44913,922.2834368668315,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,child-adult-healthcare-quality,regression,0,0.9339937856160234,268.5649,29367,9.145125480982054,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,child-adult-healthcare-quality,regression,1,0.9367562442879264,262.5706,29367,8.941008615112201,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,child-adult-healthcare-quality,regression,2,0.9340411808108848,259.4818,29367,8.835829332243675,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,china-overseas-finance-inventory,regression,0,0.6331499822837849,4.0655,550,7.391818181818182,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,china-overseas-finance-inventory,regression,1,0.6347529446665379,3.8168,550,6.939636363636364,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,china-overseas-finance-inventory,regression,2,0.6706199275631021,4.2086,550,7.651999999999999,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,0,0.7315089617435826,2.6024,2789,0.933094299031911,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,1,0.7447858770995414,2.2716,2789,0.8144854786661885,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,chocolate-bar-ratings,multiclass,2,0.7631209902628868,2.7928,2789,1.001362495518107,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,clear-corpus,regression,0,0.6508175159194578,16.4861,4724,3.4898602878916174,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,clear-corpus,regression,1,0.6369923319523696,16.7501,4724,3.5457451312447077,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,clear-corpus,regression,2,0.6551985807539518,17.1446,4724,3.629254868755292,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cohort-default-rate,binary,0,0.8989180934961414,4.2591,4700,0.9061914893617022,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cohort-default-rate,binary,1,0.9043751759076836,4.8956,4700,1.0416170212765958,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cohort-default-rate,binary,2,0.8908711102573953,3.8241,4700,0.8136382978723404,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-creditcard-marketing,regression,0,0.7113475375629285,19.36,6283,3.0813305745662896,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-creditcard-marketing,regression,1,0.7125898546372087,18.8816,6283,3.0051886041699825,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-creditcard-marketing,regression,2,0.6817855433901867,19.6191,6283,3.122568836543053,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-deposit-product-marketing,regression,0,0.7761019635873214,5.9978,1359,4.413392200147166,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-deposit-product-marketing,regression,1,0.7598049166286941,6.5044,1359,4.78616629874908,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,college-deposit-product-marketing,regression,2,0.862508585887495,5.6148,1359,4.131567328918322,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,colleges-and-universities,regression,0,0.5933808074236109,41.9643,6128,6.847960182767624,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,colleges-and-universities,regression,1,0.5440311224343533,43.2794,6128,7.062565274151437,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,colleges-and-universities,regression,2,0.564183832995133,42.0016,6128,6.854046997389034,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,commitments-in-trust-funds,regression,0,0.7092594161582395,344.9374,41243,8.363538054942659,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,commitments-in-trust-funds,regression,1,0.7021964829300498,340.1758,41243,8.24808573576122,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,commitments-in-trust-funds,regression,2,0.6962689383327103,342.8124,41243,8.312014159978663,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,community-banking_wide,regression,0,0.5667586182310254,19.8389,5253,3.7766799923853034,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,community-banking_wide,regression,1,0.572233885716037,20.1329,5253,3.832648010660575,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,community-banking_wide,regression,2,0.5755744009475079,6.7424,5253,1.2835332191128879,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,conflict-events_wide,regression,0,0.8302869610885384,3.561,1520,2.3427631578947365,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,conflict-events_wide,regression,1,0.8483410010950585,4.2038,1520,2.7656578947368424,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,conflict-events_wide,regression,2,0.8429809266583008,4.0254,1520,2.6482894736842106,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,0,0.734820560365772,4.7509,2990,1.5889297658862875,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,1,0.7375321798853793,4.8108,2990,1.6089632107023413,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,contributions-to-financial-intermediary-funds,regression,2,0.7366193675987927,5.1746,2990,1.7306354515050166,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,0,0.122506025879114,10.138,3295,3.076783004552352,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,1,0.225335147326202,10.2802,3295,3.119939301972686,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,corporate-procurement-contract-awards,regression,2,0.1461903986196984,10.8419,3295,3.2904097116843705,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cosmetic-event,multiclass,0,0.8726952001667653,190.2612,75000,2.536816,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cosmetic-event,multiclass,1,0.8691989980691918,186.7434,75000,2.489912,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,cosmetic-event,multiclass,2,0.8702531911943581,186.0585,75000,2.48078,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,covid-clinical-trials,regression,0,0.7190167067681406,26.7205,4227,6.321386325999526,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,covid-clinical-trials,regression,1,0.7105199657932052,26.6486,4227,6.304376626449018,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,covid-clinical-trials,regression,2,0.6969838903605237,27.5353,4227,6.514147149278448,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-classification,multiclass,0,0.9469162668462842,4.9246,6522,0.7550751303281201,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-classification,multiclass,1,0.9477142638806688,4.463,6522,0.6842992946948789,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-classification,multiclass,2,0.9412287840934648,4.9332,6522,0.7563937442502301,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-covid19serology,binary,0,0.9999272018297782,11.7321,13420,0.8742250372578242,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-covid19serology,binary,1,0.9999758104750722,11.766,13420,0.8767511177347243,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-covid19serology,binary,2,0.9998137910528996,12.583,13420,0.9376304023845008,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-pma,binary,0,0.986415537344839,133.3672,54636,2.4410132513361154,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-pma,binary,1,0.9870903493180008,133.8145,54636,2.449200161065964,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,device-pma,binary,2,0.9847157863143412,132.4884,54636,2.4249286184933014,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,disbursements-in-trust-funds,regression,0,0.659744871307381,970.0949,75000,12.934598666666666,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,disbursements-in-trust-funds,regression,1,0.6457708975329053,971.864,75000,12.958186666666666,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,disbursements-in-trust-funds,regression,2,0.6479207229984475,970.7137,75000,12.942849333333335,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,discretionary-grant,regression,0,0.9439037959303888,143.6992,13218,10.871478287184141,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,discretionary-grant,regression,1,0.9454559681433602,145.174,13218,10.983053412013922,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,discretionary-grant,regression,2,0.939613811009734,145.5361,13218,11.01044787411106,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-drugsfda,binary,0,0.9287725079690108,49.1838,27075,1.8165761772853184,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-drugsfda,binary,1,0.9289765518634828,49.0116,27075,1.8102160664819946,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-drugsfda,binary,2,0.922819276351542,48.6939,27075,1.7984819944598338,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-enforcement,multiclass,0,0.8951968208310461,12.4179,4504,2.757082593250444,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-enforcement,multiclass,1,0.8912476588598972,10.3189,4504,2.291052397868561,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-enforcement,multiclass,2,0.9070492589389186,11.8826,4504,2.6382326820603907,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-ndc,multiclass,0,0.9836524820087548,2.8241,583,4.8440823327615785,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-ndc,multiclass,1,0.9836625721121904,3.2051,583,5.497598627787307,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-ndc,multiclass,2,0.9914134708753788,2.8302,583,4.8545454545454545,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-shortages,multiclass,0,0.8755216301509132,2.1362,1180,1.8103389830508476,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-shortages,multiclass,1,0.8852830460047546,2.5619,1180,2.1711016949152544,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,drug-shortages,multiclass,2,0.8638843889081702,2.2066,1180,1.8699999999999999,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-generating-plants,regression,0,0.837043198463837,63.4186,8849,7.1667533054582435,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-generating-plants,regression,1,0.891192225305979,64.4636,8849,7.284845745281952,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-generating-plants,regression,2,0.8571617517820447,63.8388,8849,7.214238897050514,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-retail-service-territories,regression,0,0.8770049301764011,13.4234,2909,4.614437951185974,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-retail-service-territories,regression,1,0.90117691624971,12.4572,2909,4.282296321760055,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,electric-retail-service-territories,regression,2,0.8744404806642584,12.5806,2909,4.3247163973874185,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,external-clinician-dashboard,regression,0,0.8352894394593522,353.8769,28399,12.460892989189759,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,external-clinician-dashboard,regression,1,0.8384446889720758,353.3844,28399,12.443550829254551,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,external-clinician-dashboard,regression,2,0.8511586087435823,353.798,28399,12.458114722349379,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,0,0.2944949044749244,32.8464,16630,1.9751292844257369,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,1,0.3106200690909713,32.684,16630,1.9653638003607936,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-cash-transfers,regression,2,0.2758954900602663,33.5274,16630,2.0160793746241734,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,0,0.5085342037173093,15.6866,12875,1.2183766990291263,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,1,0.491034298069841,15.9053,12875,1.2353631067961166,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-commitments,regression,2,0.5439746413212376,15.6403,12875,1.214780582524272,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,0,0.6208375610847539,34.4196,14750,2.3335322033898307,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,1,0.6302359855672991,34.6358,14750,2.3481898305084745,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-intermediary-funds-funding-decisions,regression,2,0.6088785444802517,34.3343,14750,2.327749152542373,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-management,regression,0,0.9619535856633696,45.0754,15511,2.9060279801431244,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-management,regression,1,0.9718671046526208,45.3975,15511,2.9267938882083686,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-management,regression,2,0.9575762915217774,44.7066,15511,2.8822513055251116,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-product-complaint,multiclass,0,0.9085047470109726,197.102,75000,2.6280266666666665,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-product-complaint,multiclass,1,0.9140553286389544,195.7225,75000,2.609633333333333,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,financial-product-complaint,multiclass,2,0.926920246536199,196.0034,75000,2.6133786666666667,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,first-time-nadac-rates,regression,0,0.8742018485455386,1.4779,1130,1.3078761061946904,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,first-time-nadac-rates,regression,1,0.8628887232283948,1.5685,1130,1.3880530973451328,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,first-time-nadac-rates,regression,2,0.8922271810336035,2.0213,1130,1.7887610619469028,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-enforcement,multiclass,0,0.850875176166986,9.9189,7654,1.2959106349621115,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-enforcement,multiclass,1,0.8414513335090105,10.508,7654,1.3728769270969428,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-enforcement,multiclass,2,0.8378300271115057,10.1868,7654,1.330911941468513,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-event,multiclass,0,0.7620383588042907,29.3549,23713,1.2379243452958293,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-event,multiclass,1,0.7612778448280916,28.7726,23713,1.2133681946611563,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-event,multiclass,2,0.7569534891305993,28.6078,23713,1.2064184202757982,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-prices_wide,regression,0,0.9607396287366752,621.1845,50443,12.314582796423686,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-prices_wide,regression,1,0.9591609392783202,621.6124,50443,12.323065638443392,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,food-prices_wide,regression,2,0.9600638776458564,622.7312,50443,12.34524512816446,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,foreign-gift-and-contract,regression,0,0.6675940407729464,22187.9226,75000,295.838968,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,foreign-gift-and-contract,regression,1,0.6642851942205965,21986.9615,75000,293.1594866666667,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-funding,regression,0,0.8269647468975392,98.8852,13153,7.518071922755265,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-funding,regression,1,0.8389696727259816,98.6904,13153,7.503261613320155,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-funding,regression,2,0.8138113395423623,97.5193,13153,7.414224891659697,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-requirement-and-funding,regression,0,0.8701459829930506,11.5693,7009,1.6506348979883008,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-requirement-and-funding,regression,1,0.8884882245759985,11.5047,7009,1.641418176630047,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,fts-requirement-and-funding,regression,2,0.8949873841149402,11.6043,7009,1.6556284776715653,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,gainful-employment,regression,0,0.8507946381539071,19.2826,8637,2.2325576010188724,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,gainful-employment,regression,1,0.8616233133424229,19.059,8637,2.206668982285516,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,gainful-employment,regression,2,0.8566159321566557,19.2296,8637,2.2264212110686583,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-dams-database,regression,0,0.8543327983164213,26.1047,3978,6.562267471091,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-dams-database,regression,1,0.8484445253201043,27.0712,3978,6.8052287581699344,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-dams-database,regression,2,0.8789911057391899,27.7469,3978,6.975087983911513,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-power-plant,regression,0,0.8007436102725571,504.3821,34936,14.437316807877261,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-power-plant,regression,1,0.7970262955485278,499.7771,34936,14.305504350812916,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,global-power-plant,regression,2,0.7939670832782114,504.1703,34936,14.431254293565376,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,grant,regression,0,0.9396235313624616,144.623,22424,6.449473778094898,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,grant,regression,1,0.9430742520138368,144.7694,22424,6.456002497324295,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,grant,regression,2,0.9454079902575366,144.2687,22424,6.433673742418836,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,health-professional-shortage-areas,regression,0,0.8594136836223922,117.5019,9691,12.124847796924982,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,health-professional-shortage-areas,regression,1,0.8555449475229847,117.3315,9691,12.107264472190693,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,health-professional-shortage-areas,regression,2,0.8585018739112266,117.726,9691,12.147972345475184,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historic-perimeters-wildfires,regression,0,0.4847439425129146,377.2947,23776,15.868720558546434,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historic-perimeters-wildfires,regression,1,0.4956009997692656,404.802,23776,17.02565612382234,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historic-perimeters-wildfires,regression,2,0.4876524415838971,403.7082,23776,16.979651749663525,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-earthquake-locations,multiclass,0,0.8987915669380304,6.2482,3998,1.5628314157078538,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-earthquake-locations,multiclass,1,0.8983236132425789,6.2754,3998,1.5696348174087045,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-earthquake-locations,multiclass,2,0.8971976967198487,5.7071,3998,1.427488744372186,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-volcanic-locations,multiclass,0,0.8375795612035936,1.5626,603,2.5913764510779433,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-volcanic-locations,multiclass,1,0.8444272955371149,1.4558,603,2.414262023217247,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,historical-volcanic-locations,multiclass,2,0.7939460331063319,1.4229,603,2.3597014925373134,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hospitals,regression,0,0.6296981723061882,51.1034,7883,6.482734999365723,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hospitals,regression,1,0.6475492677256109,51.3132,7883,6.509349232525688,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hospitals,regression,2,0.6358373721326378,52.0476,7883,6.6025117341113795,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hypertension-control-wide,binary,0,0.629117288253747,5.3772,1363,3.94512105649303,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hypertension-control-wide,binary,1,0.6302412280701755,4.8266,1363,3.5411592076302276,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,hypertension-control-wide,binary,2,0.718018490590781,3.7869,1363,2.7783565663976524,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,0,0.6803725448929737,39.958,9331,4.282284856928517,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,1,0.7115497612207948,39.4148,9331,4.224070303290108,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ibrd-statement-loans-guarantees,regression,2,0.6847355749574863,39.2066,9331,4.201757582252706,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,0,0.6513779517708713,25.2068,7766,3.245789338140613,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,1,0.6558624728711191,25.5601,7766,3.2912825135204735,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ida-statement-credits-grants-guarantees,regression,2,0.6719367809414046,25.605,7766,3.2970641256760236,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-advisory-services-projects,regression,0,0.4157024053619289,4.0622,1885,2.1550132625994696,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-advisory-services-projects,regression,1,0.3918989800507971,4.697,1885,2.4917771883289124,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-advisory-services-projects,regression,2,0.391617573966184,4.2139,1885,2.2354907161803714,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-investment-service-projects,regression,0,0.6143812968003841,22.6445,6328,3.578460809102402,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-investment-service-projects,regression,1,0.623926740033881,23.071,6328,3.645859671302149,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ifc-investment-service-projects,regression,2,0.6436061940488313,24.1267,6328,3.812689633375474,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-entity,regression,0,0.5326435069610869,251.1039,31448,7.984733528364283,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-entity,regression,1,0.5559260591285914,247.3179,31448,7.8643443144238105,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-entity,regression,2,0.5690186925799747,248.4088,31448,7.899033324853727,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-project,regression,0,0.559810509069963,255.4257,32327,7.901311597116961,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-project,regression,1,0.5332908990067378,254.9006,32327,7.885068209236861,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,industry-payments-project,regression,2,0.5598295682362154,254.9285,32327,7.8859312648869375,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,insurance-company-complaints,regression,0,0.5676001528506289,45.1865,14509,3.1143772830656835,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,insurance-company-complaints,regression,1,0.5305899322412196,45.0379,14509,3.1041353642566683,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,insurance-company-complaints,regression,2,0.5794852814155497,45.4467,14509,3.1323109793921016,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,journal-ranking_wide,regression,0,0.8954217639775397,287.5228,31136,9.234416752312438,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,journal-ranking_wide,regression,1,0.8930954098405339,286.5057,31136,9.20175038540596,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,journal-ranking_wide,regression,2,0.8911149786830471,285.7004,31136,9.175886433710176,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,kickstarter-projects,binary,0,0.9088498293761492,185.7821,75000,2.477094666666667,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,kickstarter-projects,binary,1,0.9095629479539978,184.669,75000,2.4622533333333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,kickstarter-projects,binary,2,0.8996139240411991,187.9129,75000,2.5055053333333337,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,lending-club-loan,binary,0,0.7167319495023065,67.2256,38577,1.74263421209529,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,lending-club-loan,binary,1,0.726119859204776,66.5997,38577,1.7264095186250874,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,lending-club-loan,binary,2,0.7240390362931509,67.3689,38577,1.746348860720118,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-government-renewable-action,regression,0,0.8035424175831564,8.3048,1333,6.230157539384847,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-government-renewable-action,regression,1,0.7900616006319429,8.8898,1333,6.669017254313578,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-government-renewable-action,regression,2,0.8072714791909604,9.3235,1333,6.994373593398349,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-law-enforcements,regression,0,0.7911230185719351,135.8259,16159,8.40558821709264,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-law-enforcements,regression,1,0.7941187941769179,138.4989,16159,8.571006869236957,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,local-law-enforcements,regression,2,0.7981160276578767,138.7322,16159,8.585444643851723,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,managed-care-enrollment,regression,0,0.8537461998279608,6.5891,2726,2.4171313279530446,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,managed-care-enrollment,regression,1,0.8699291930177004,5.685,2726,2.08547322083639,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,managed-care-enrollment,regression,2,0.8568711252781722,6.5089,2726,2.3877109317681584,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,media-ranking_wide,regression,0,0.3321001662702006,10.7504,6009,1.7890497586952907,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,media-ranking_wide,regression,1,0.3245387185306972,9.8006,6009,1.6309868530537526,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,media-ranking_wide,regression,2,0.3111202497044025,10.6817,6009,1.7776169079713762,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medically-underserved-areas-populations,regression,0,0.694491602216708,29.1098,3882,7.49866048428645,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medically-underserved-areas-populations,regression,1,0.6834320687923445,28.8168,3882,7.423183925811438,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medically-underserved-areas-populations,regression,2,0.7449307188907743,31.0953,3882,8.01012364760433,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medicines,binary,0,0.8867360764914164,5.6369,2559,2.202774521297382,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medicines,binary,1,0.8751901420153136,4.5374,2559,1.7731144978507227,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,medicines,binary,2,0.8609133818089041,5.1251,2559,2.0027745212973818,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mercari,regression,0,0.5134248155677277,736.4717,75000,9.819622666666667,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mercari,regression,1,0.5074358055150947,735.5593,75000,9.807457333333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mercari,regression,2,0.5024937796093942,735.3932,75000,9.805242666666667,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,meta-critic_whisky,regression,0,0.5683250936879494,1.8122,1812,1.0001103752759382,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,meta-critic_whisky,regression,1,0.5469389882438078,1.8258,1812,1.007615894039735,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,meta-critic_whisky,regression,2,0.5483705681699105,1.8381,1812,1.0144039735099337,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,michelin-ratings,multiclass,0,0.894624202553489,23.957,18839,1.2716704708317852,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,michelin-ratings,multiclass,1,0.8942093853462716,24.0261,18839,1.2753383937576304,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,michelin-ratings,multiclass,2,0.8914921816293344,24.5248,18839,1.301810074844737,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,miga-issued-projects,regression,0,0.4163249794303546,1.2147,619,1.9623586429725364,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,miga-issued-projects,regression,1,0.4235603794066515,2.1668,619,3.5004846526655893,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,miga-issued-projects,regression,2,0.60320194024966,1.4604,619,2.3592891760904684,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mlr-summary-reports,regression,0,0.3196990586215752,6.0715,1665,3.646546546546547,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mlr-summary-reports,regression,1,0.3677493569299107,5.2265,1665,3.1390390390390386,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mlr-summary-reports,regression,2,0.4735669351714838,4.9995,1665,3.002702702702703,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mobile-home-parks,multiclass,0,0.8839274763581738,114.2791,56094,2.037278496808928,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mobile-home-parks,multiclass,1,0.8882546378583377,113.4318,56094,2.022173494491389,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,mobile-home-parks,multiclass,2,0.8842353888911797,114.2024,56094,2.035911149142511,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,museums,regression,0,0.6195526845322346,575.8289,20351,28.29487003095671,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,museums,regression,1,0.6308985658740534,578.3628,20351,28.41937988305243,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,museums,regression,2,0.6182099134415031,599.3002,20351,29.448194191931602,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,0,0.8897978463336965,9.5923,8947,1.072124734547893,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,1,0.9067477281608376,9.625,8947,1.0757795909243322,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,national-average-drug-acquisition-cost,regression,2,0.912200276273704,9.529,8947,1.065049737342126,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,oil-natural-gas-platform,regression,0,0.907792925222661,33.7442,7137,4.728065013310915,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,oil-natural-gas-platform,regression,1,0.9304182284670068,34.1538,7137,4.785456073980664,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,oil-natural-gas-platform,regression,2,0.932563353697962,33.9337,7137,4.754616785764327,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,orphan-designations,binary,0,0.9389725042681284,2.1334,3083,0.6919883230619527,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,orphan-designations,binary,1,0.9394317890273708,2.5406,3083,0.8240674667531626,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,orphan-designations,binary,2,0.9429600382219578,2.6592,3083,0.8625364904313979,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,osha-accidents,binary,0,0.6024565288713911,4.7376,4847,0.9774293377346811,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,osha-accidents,binary,1,0.6105544619422573,4.7137,4847,0.9724984526511244,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,osha-accidents,binary,2,0.5914803872596059,5.4786,4847,1.1303074066432846,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,0,0.933987825592258,4.6445,3056,1.519797120418848,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,1,0.8992756958009266,4.9774,3056,1.6287303664921466,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,paediatric-investigation-plan,multiclass,2,0.9435041228016556,5.0024,3056,1.6369109947643978,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,pol-terminal,regression,0,0.298713741674645,16.5515,2091,7.915590626494501,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,pol-terminal,regression,1,0.3732039304152263,16.9919,2091,8.12620755619321,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,pol-terminal,regression,2,0.35298278229543,16.4438,2091,7.8640841702534665,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,power-plants,regression,0,0.9227116200701828,264.6116,23093,11.45851989780453,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,power-plants,regression,1,0.9243092164844398,285.6451,23093,12.369337028536787,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,power-plants,regression,2,0.928582560396022,284.9271,23093,12.338245355735504,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prepaid-financial-product,binary,0,0.976449843260188,4.4116,3336,1.3224220623501197,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prepaid-financial-product,binary,1,0.9753330721003134,4.0502,3336,1.2140887290167868,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prepaid-financial-product,binary,2,0.973560474007236,3.306,3336,0.9910071942446043,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prison-boundaries,regression,0,0.8334800055179616,12.6088,3755,3.357869507323569,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prison-boundaries,regression,1,0.8307556812680476,13.999,3755,3.7280958721704396,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,prison-boundaries,regression,2,0.8412084098922314,13.3541,3755,3.5563515312916114,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ramen-ratings,multiclass,0,0.7038619625429111,2.3564,5006,0.47071514182980423,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ramen-ratings,multiclass,1,0.7224151719461465,3.1578,5006,0.6308030363563724,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,ramen-ratings,multiclass,2,0.7042563655816,3.3234,5006,0.6638833399920095,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasff_window,multiclass,0,0.938502572056594,32.9147,25702,1.280627966695199,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasff_window,multiclass,1,0.9369668965921886,33.7671,25702,1.313792700957124,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasff_window,multiclass,2,0.9359675725605296,33.4,25702,1.2995097657769823,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasnf_notification_list,binary,0,0.9040351609851284,90.43,42186,2.143602142891007,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasnf_notification_list,binary,1,0.903146408720186,90.5114,42186,2.145531692978713,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,rasnf_notification_list,binary,2,0.9029659066843656,90.5335,42186,2.146055563457071,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,0,0.5717223672562992,30.8789,7390,4.178470906630582,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,1,0.6125983094792845,31.7606,7390,4.2977807848443845,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,recipient-executed-grants-commitments-disbursements,regression,2,0.6030475139657647,29.8606,7390,4.040676589986469,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,summary-of-deposit_wide,regression,0,0.6057320259975266,38.8671,4546,8.549736031676199,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,summary-of-deposit_wide,regression,1,0.585001282248494,38.8775,4546,8.55202375714914,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,summary-of-deposit_wide,regression,2,0.594675085434044,39.1348,4546,8.608622965244171,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tax-incentives,regression,0,0.9630013720537568,1.8316,908,2.017180616740088,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tax-incentives,regression,1,0.8735499341238329,1.4762,908,1.625770925110132,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tax-incentives,regression,2,0.9685011366488484,1.5776,908,1.7374449339207048,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,terms-cc-plans,regression,0,0.9059572596868316,20.537,9486,2.1649799704828165,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,terms-cc-plans,regression,1,0.9103126128663094,20.4687,9486,2.157779886148007,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,terms-cc-plans,regression,2,0.9215505355906716,20.7991,9486,2.1926101623445073,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tobacco-problem,multiclass,0,0.7923977022148262,0.5429,1314,0.41316590563165906,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tobacco-problem,multiclass,1,0.7840584117561545,0.5687,1314,0.4328006088280061,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,tobacco-problem,multiclass,2,0.7697830719002869,0.54,1314,0.4109589041095891,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,0,0.5993547044596348,19.4406,7826,2.4841042678251983,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,1,0.5776294068574798,19.5068,7826,2.4925632507027857,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,total-contributions-ibrd-ida-ifc,regression,2,0.6074978756341469,19.6823,7826,2.514988499872221,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-lines,multiclass,0,0.95691708627716,103.2961,75000,1.3772813333333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-lines,multiclass,1,0.9565465479692276,105.908,75000,1.4121066666666668,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-lines,multiclass,2,0.9583455799218508,106.2877,75000,1.4171693333333335,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-towers,regression,0,0.6681591833817602,1552.4854,75000,20.699805333333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-towers,regression,1,0.6542177986218205,1568.1391,75000,20.908521333333336,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,transmission-towers,regression,2,0.6552496213472669,1566.6918,75000,20.889224000000002,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,us-school-bus-fleet,regression,0,0.9336281141195985,153.8031,17011,9.041390864734584,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,us-school-bus-fleet,regression,1,0.9285093076985352,154.9102,17011,9.106472282640645,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,us-school-bus-fleet,regression,2,0.9333945272125674,148.7995,17011,8.747251778261125,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,vehicles,regression,0,0.9537475922705188,3.9423,1238,3.184410339256866,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,vehicles,regression,1,0.9140446080307014,3.6496,1238,2.9479806138933764,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,vehicles,regression,2,0.959672224729773,3.4125,1238,2.7564620355411957,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,wine-dataset,regression,0,0.7638624403625975,5.0714,1290,3.931317829457364,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,wine-dataset,regression,1,0.7336234541067495,5.1433,1290,3.9870542635658914,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,wine-dataset,regression,2,0.7496284853443276,5.2199,1290,4.046434108527132,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,workforce-demographics-wide,regression,0,0.8872415964929694,3.6497,1588,2.298299748110831,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,workforce-demographics-wide,regression,1,0.8843256417954973,3.5867,1588,2.2586272040302267,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,workforce-demographics-wide,regression,2,0.8551137229445319,3.6107,1588,2.2737405541561713,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,yelp_business,multiclass,0,0.7888003391717746,206.3625,75000,2.7515,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,yelp_business,multiclass,1,0.7910893211708916,207.3409,75000,2.7645453333333334,False,False
+tfidf+exaone-tabular,Tf-Idf,EXAONE Tabular,default,yelp_business,multiclass,2,0.7878196808878877,207.971,75000,2.772946666666667,False,False
 e5-small-v2-pca30+extratrees,E5-small-v2 · PCA-30,ExtraTrees,default,aca-federal-upper-limits-wide,regression,0,0.5276116102362902,7.8603,1976,3.977884615384615,False,False
 e5-small-v2-pca30+extratrees,E5-small-v2 · PCA-30,ExtraTrees,default,aca-federal-upper-limits-wide,regression,1,0.599316154397483,8.7123,1976,4.409058704453441,False,False
 e5-small-v2-pca30+extratrees,E5-small-v2 · PCA-30,ExtraTrees,default,aca-federal-upper-limits-wide,regression,2,0.5075949763242977,9.8648,1976,4.992307692307692,False,False

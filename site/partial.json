@@ -1,0 +1,68 @@
+{
+ "tile+inpriora": {
+  "oom": {
+   "awarded-grants": [0, 1, 2]
+  }
+ },
+ "tile-1b+inpriora": {
+  "oom": {
+   "awarded-grants": [0, 1, 2]
+  }
+ },
+ "tile-70b+inpriora": {
+  "oom": {
+   "awarded-grants": [0, 1, 2]
+  }
+ },
+ "tile-gemma-12b+inpriora": {
+  "oom": {
+   "awarded-grants": [0, 1, 2]
+  }
+ },
+ "tile-gemma-1b+inpriora": {
+  "oom": {
+   "awarded-grants": [0, 1, 2]
+  }
+ },
+ "llama-3.1-8b-first30+tabfm": {
+  "oom": {
+   "sf-building-permits": [0, 1, 2]
+  }
+ },
+ "minilm-l6-v2-pca30+tabfm": {
+  "oom": {
+   "sf-building-permits": [0, 1, 2]
+  }
+ },
+ "qwen-3-8b-first30+tabfm": {
+  "oom": {
+   "sf-building-permits": [0, 1, 2]
+  }
+ },
+ "tfidf+exaone-tabular": {
+  "oom": {
+   "awarded-grants": [0, 1, 2],
+   "schools": [0, 1, 2]
+  },
+  "time_limit": {
+   "contract-awards-investment-project-financing": [2]
+  },
+  "not_finished": {
+   "contract-awards-investment-project-financing": [0, 1],
+   "foreign-gift-and-contract": [2],
+   "sf-building-permits": [0, 1, 2]
+  }
+ },
+ "qwen-3-8b-first30+exaone-tabular": {
+  "oom": {
+   "awarded-grants": [0, 1, 2],
+   "contract-awards-investment-project-financing": [0, 1, 2]
+  },
+  "not_finished": {
+   "foreign-gift-and-contract": [0, 1, 2],
+   "schools": [0, 1, 2],
+   "sf-building-permits": [0, 1, 2],
+   "transmission-towers": [0, 1, 2]
+  }
+ }
+}
