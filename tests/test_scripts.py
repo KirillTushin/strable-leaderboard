@@ -11,8 +11,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site_data  # noqa: E402
-from build_site_data import (PER_FOLD, build, flags_problems, note_problems, notes_problems,  # noqa: E402
-                             overlap_problems, parquet_problems, per_fold_problems, problems, read_flags)
+from build_site_data import (PER_FOLD, build, flags_problems, long_table, missing_problems, note_problems,  # noqa: E402
+                             notes_problems, overlap_problems, parquet_problems, per_fold_problems, problems, read_flags)
 from import_paper_results import convert  # noqa: E402
 from strable_leaderboard.encoders import NAMES  # noqa: E402
 from strable_leaderboard.metrics import pareto_front  # noqa: E402
@@ -33,7 +33,9 @@ def _complete_results(model="ridge", encoder="tfidf"):
     return pd.DataFrame(rows)
 
 
-def test_build_site_data(tmp_path):
+def _partial_board(tmp_path):
+    """A complete pipeline, and a tuned one missing a regression table and a classification fold, with partial.json
+    giving their reasons."""
     results = tmp_path / "results"; results.mkdir()
     full = _complete_results()
     tuned = full[full["table"] != A_REGRESSION_TABLE].assign(variant="tuned", fit_s=None, predict_s=None, total_s=3.0,
@@ -41,6 +43,15 @@ def test_build_site_data(tmp_path):
     tuned.loc[tuned["task"] != "regression", "score"] = [float("nan")] + [0.6] * 95  # a fold without a score
     pd.concat([full, tuned]).to_csv(results / "ridge.csv", index=False)
     (results / "versions.yaml").write_text("- version: v0.1.0\n  date: 2026-11-15\n  note: First version\n")
+    clf = tuned[tuned["task"] != "regression"].iloc[0]
+    partial = {"tfidf+ridge:tuned": {"oom": {A_REGRESSION_TABLE: [0, 1]}, "time_limit": {clf["table"]: [int(clf["fold"])]},
+                                     "not_finished": {A_REGRESSION_TABLE: [2]}}}
+    (tmp_path / "partial.json").write_text(json.dumps(partial))  # next to the output, like site/partial.json
+    return results, partial
+
+
+def test_build_site_data(tmp_path):
+    results, _ = _partial_board(tmp_path)
     data = build(results, tmp_path / "results.json")
     assert data["version"] == "v0.1.0" and data["history"][0]["note"] == "First version"
     p, t = data["pipelines"]
@@ -53,13 +64,18 @@ def test_build_site_data(tmp_path):
     assert p["both"][2:4] == [324, 324] and p["reg"][2:4] == [228, 228] and p["clf"][2:4] == [96, 96]
     assert t["id"] == "tfidf+ridge:tuned" and t["variant"] == "tuned" and "hw" not in t  # imported rows record no hardware
     assert t["reg"][1] > 0  # imported rows: their total run time
-    assert t["reg"][2:4] == [225, 228] and t["clf"][2:4] == [95, 96]  # a table missing in reg, a score in clf: both incomplete
-    assert problems(data) == []
+    assert t["reg"][2:4] == [225, 228] and t["clf"][2:4] == [95, 96]  # a table missing in reg, a score in clf: both partial
+    assert t["missing"] == {"both": {"oom": 2, "time_limit": 1, "not_finished": 1}, "reg": {"oom": 2, "not_finished": 1},
+                            "clf": {"time_limit": 1}}
+    assert "missing" not in p and problems(data) == []
     low = json.loads(json.dumps(data))
     low["pipelines"][1]["reg"][2] = 193  # 193 of 228 fold rows: below 85%
     assert problems(low) == ["tfidf+ridge:tuned reg: expected [score <= 1, time > 0, fold rows >= 85% of 228, 228, mean <= 1]"]
     long = pd.read_parquet(tmp_path / "results.parquet")  # all views, one row per pipeline and view
     assert len(long) == 6 and set(long["view"]) == {"both", "reg", "clf"} and long["pareto_front"].dtype == bool
+    row = long[(long["id"] == "tfidf+ridge:tuned") & (long["view"] == "both")].iloc[0]
+    assert (row["fold_rows"], row["missing_oom"], row["missing_time_limit"], row["missing_not_finished"],
+            row["fold_rows_expected"]) == (320, 2, 1, 1, 324)
     assert parquet_problems(data, tmp_path / "results.parquet") == []
     folds = pd.read_parquet(tmp_path / "results_per_fold.parquet")  # one row per pipeline, table and fold with a score
     assert list(folds.columns) == PER_FOLD and len(folds) == 324 + 320
@@ -76,6 +92,45 @@ def test_build_site_data(tmp_path):
     assert per_fold_problems(data, tmp_path / "results_per_fold.parquet") == ["tfidf+ridge: medians or fold rows differ from results_per_fold.parquet"]
     folds.iloc[:-1].to_csv(tmp_path / "results_per_fold.csv", index=False)
     assert "results_per_fold.csv does not match results_per_fold.parquet: rebuild both" in per_fold_problems(data, tmp_path / "results_per_fold.parquet")
+
+
+def test_partial_runs_are_left_out_of_the_pareto_front():
+    """As on the page by default: a view with missing fold rows is never on the front; a complete view counts."""
+    base = {"enc": "Tf-Idf", "lrn": "X", "kind": "modular", "variant": "default"}
+    data = {"version": "v0.1.0", "built": "2026-12-27", "pipelines": [
+        {**base, "id": "slow", "both": [0.7, 2.0, 324, 324, 0.7], "reg": None, "clf": [0.7, 2.0, 96, 96, 0.7]},
+        {**base, "id": "fast", "both": [0.8, 1.0, 320, 324, 0.8], "reg": None, "clf": [0.8, 1.0, 96, 96, 0.8],
+         "missing": {"both": {"oom": 4}}}]}
+    front = long_table(data).set_index(["id", "view"])["pareto_front"]
+    assert front[("slow", "both")] and not front[("fast", "both")]  # fast is partial in both
+    assert front[("fast", "clf")] and not front[("slow", "clf")]  # fast has all 96 classification folds
+
+
+def test_build_site_data_partial(tmp_path):
+    results, partial = _partial_board(tmp_path)
+    data = build(results, tmp_path / "results.json")
+    assert missing_problems(data, partial) == [] and per_fold_problems(data, tmp_path / "results_per_fold.parquet") == []
+    assert missing_problems(data, {}) == ["tfidf+ridge:tuned: missing does not match partial.json"]
+    assert missing_problems(data, {**partial, "tfidf+xgboost": partial["tfidf+ridge:tuned"]}) == [
+        "partial.json: no pipeline tfidf+xgboost on the board"]
+    t = data["pipelines"][1]
+    t["missing"]["both"] = {"oom": 3}  # 4 folds without a result, 3 with a reason
+    assert problems(data) == ["tfidf+ridge:tuned both: 4 folds without a result, 3 with a reason in partial.json "
+                              "(out of GPU memory, over the cluster's time limit, not finished yet): they must be equal"]
+    for bad in [{"both": {"other": 4}}, {"both": {"oom": 0}}, {"both": {"oom": "3"}}, ["oom"]]:
+        t["missing"] = bad
+        assert any("missing must map views" in m for m in problems(data)), bad
+    del t["missing"]  # what a results.json built without partial.json looks like
+    assert len(problems(data)) == 3  # both, reg and clf each lack their reasons
+    done = {"tfidf+ridge:tuned": {"oom": {A_REGRESSION_TABLE: [0, 1, 2]}, "time_limit": {"awarded-grants": [0]}}}
+    (tmp_path / "partial.json").write_text(json.dumps(done))  # awarded-grants fold 0 has a result
+    data = build(results, tmp_path / "results.json")
+    assert per_fold_problems(data, tmp_path / "results_per_fold.parquet") == [
+        "partial.json: tfidf+ridge:tuned gives a reason for 1 folds that have a result, e.g. ('awarded-grants', 0)"]
+    for bad in [{"tfidf+xgboost": partial["tfidf+ridge:tuned"]}, {"tfidf+ridge:tuned": {"oom": {"no-such-table": [0]}}}]:
+        (tmp_path / "partial.json").write_text(json.dumps(bad))  # an unknown pipeline or table stops the build
+        with pytest.raises(SystemExit):
+            build(results, tmp_path / "results.json")
 
 
 def test_build_site_data_notes(tmp_path):

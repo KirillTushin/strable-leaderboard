@@ -1,0 +1,17 @@
+name: BoostICL
+version: "0.4.1"
+end_to_end: false
+tasks: [binary, multiclass]  # the package is a classifier only
+variant: default
+hardware: gpu
+
+package: "boosticl @ git+https://github.com/Ofirlin/BoostICL@bbb6912e14027a5320ffb9bcfcaee63a84abac5a"  # not on PyPI: tag v0.4.1, as in env/requirements.in
+checkpoint: null  # the head's weights (boosticl/weights/head_v2_kumo_kd.pt, 1.6 MB) ship inside the package, at the pinned commit
+licence: Apache-2.0  # the code and the head's weights
+# README, "Pretraining and distillation of the head": 58,247 binary tasks from "a binarized structural causal prior",
+# "a second synthetic generator" and "real OpenML tables" (122 training tables, docs/pretrain_pool.json), distilled
+# from Kumo-Tabular-Small. The trees are fitted on each table from scratch.
+pretraining_data: mixed
+
+code: https://github.com/Ofirlin/BoostICL
+paper: https://github.com/Ofirlin/BoostICL/blob/bbb6912e14027a5320ffb9bcfcaee63a84abac5a/paper/BoostICL_preprint.pdf
