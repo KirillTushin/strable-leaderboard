@@ -1,4 +1,388 @@
 id,encoder,learner,variant,table,task,fold,score,total_s,n_rows,time_per_1k_s,overlap,api
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,animalandveterinary-event,binary,0,0.7444246031746031,591.2984,1345,439.627063197026,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,animalandveterinary-event,binary,1,0.7682311908320877,591.2571,1345,439.59635687732344,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,animalandveterinary-event,binary,2,0.7897159940209267,591.275,1345,439.6096654275093,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,0,0.6615487696827931,63.9621,2789,22.933703836500538,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,1,0.6575982139501242,63.9568,2789,22.931803513804233,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,2,0.6677559996262639,64.3836,2789,23.08483327357476,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cohort-default-rate,binary,0,0.8514911849882297,168.3938,4700,35.82846808510638,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cohort-default-rate,binary,1,0.8582521812552772,168.6071,4700,35.87385106382979,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cohort-default-rate,binary,2,0.8497039614923957,168.356,4700,35.82042553191489,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cosmetic-event,multiclass,0,0.8473997348884202,801.66,75000,10.6888,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cosmetic-event,multiclass,1,0.8460819528367653,801.9408,75000,10.692544,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,cosmetic-event,multiclass,2,0.8465653855249152,802.3978,75000,10.698637333333334,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-classification,multiclass,0,0.9137673076379952,260.8132,6522,39.98975774302361,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-classification,multiclass,1,0.9162303283593616,260.7738,6522,39.98371665133395,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-classification,multiclass,2,0.9015010879046452,260.8842,6522,40.00064397424103,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-covid19serology,binary,0,0.8533968281157114,7.9192,13420,0.5901043219076005,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-covid19serology,binary,1,0.8523358010008417,7.0739,13420,0.5271162444113263,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-covid19serology,binary,2,0.869919569829615,7.7726,13420,0.5791803278688524,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-pma,binary,0,0.9761487833246464,939.1451,54636,17.189126217146203,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-pma,binary,1,0.97537707439374,937.0185,54636,17.150203162749836,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,device-pma,binary,2,0.9773309669807988,940.1452,54636,17.20743099787686,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-drugsfda,binary,0,0.908094090697794,10768.1493,27075,397.7155789473684,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-drugsfda,binary,1,0.912404884134872,10768.3986,27075,397.7247867036011,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-drugsfda,binary,2,0.9053051805408936,10769.0068,27075,397.7472502308402,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-enforcement,multiclass,0,0.8379694310265596,1258.1194,4504,279.3337921847247,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-enforcement,multiclass,1,0.8344414863705415,1258.5275,4504,279.42440053285964,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-enforcement,multiclass,2,0.8391369664083191,1259.3531,4504,279.60770426287746,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-ndc,multiclass,0,0.9649622101799756,177.6684,583,304.7485420240137,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-ndc,multiclass,1,0.9618747518909292,177.6993,583,304.80154373927957,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-ndc,multiclass,2,0.9657763036842548,177.678,583,304.7650085763293,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-shortages,multiclass,0,0.8649304671503465,313.0744,1180,265.31728813559323,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-shortages,multiclass,1,0.8593405448403356,312.9668,1180,265.2261016949152,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,drug-shortages,multiclass,2,0.8405497090633531,312.974,1180,265.2322033898305,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,0,0.8685067858029611,3198.967,75000,42.65289333333334,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,1,0.8656007651989543,3198.077,75000,42.64102666666667,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,2,0.8872268635132297,3198.3436,75000,42.644581333333335,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-enforcement,multiclass,0,0.7317111148708472,1812.7883,7654,236.84195192056438,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-enforcement,multiclass,1,0.7337425924257251,1812.4662,7654,236.79986934935982,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-enforcement,multiclass,2,0.7224727345695997,1813.4181,7654,236.92423569375492,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-event,multiclass,0,0.7218080809878574,2103.2572,23713,88.69637751444355,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-event,multiclass,1,0.7271196782149992,2104.4568,23713,88.74696579935056,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,food-event,multiclass,2,0.7176793288760835,2104.1789,23713,88.7352464892675,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,0,0.8658725087370357,1044.0667,3998,261.14724862431217,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,1,0.8650289462498518,1044.2098,3998,261.1830415207604,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,2,0.8664767430835307,1044.6341,3998,261.2891695847924,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,0,0.7872391140372486,74.085,603,122.86069651741292,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,1,0.8371251705449918,74.6498,603,123.79734660033168,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,2,0.7682244915130001,74.0896,603,122.86832504145937,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,hypertension-control-wide,binary,0,0.6419919832694319,120.1351,1363,88.14020542920028,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,hypertension-control-wide,binary,1,0.6687938596491227,119.972,1363,88.02054292002934,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,hypertension-control-wide,binary,2,0.6995388280549909,120.0071,1363,88.04629493763757,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,kickstarter-projects,binary,0,0.904280855460333,3598.8474,75000,47.984632,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,kickstarter-projects,binary,1,0.9042521419625014,3597.7966,75000,47.97062133333334,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,kickstarter-projects,binary,2,0.9000852870340466,3599.3873,75000,47.991830666666665,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,lending-club-loan,binary,0,0.7152493323622239,3962.3921,38577,102.71384762941649,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,lending-club-loan,binary,1,0.7175122553230647,3962.7884,38577,102.72412058998886,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,lending-club-loan,binary,2,0.722642033326558,3961.4702,38577,102.6899499701895,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,medicines,binary,0,0.8438151116565042,422.7266,2559,165.1921062915201,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,medicines,binary,1,0.8362222137004511,422.665,2559,165.168034388433,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,medicines,binary,2,0.8228026533996683,422.6506,2559,165.16240719030873,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,michelin-ratings,multiclass,0,0.8569635193373394,1747.6482,18839,92.76756728064123,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,michelin-ratings,multiclass,1,0.8642370518783921,1746.977,18839,92.73193906258294,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,michelin-ratings,multiclass,2,0.8542614710556226,1747.5159,18839,92.76054461489464,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,0,0.8633563460486968,1189.2447,56094,21.2009252326452,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,1,0.8663405285922674,1187.6993,56094,21.173375049024852,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,2,0.8626199678618924,1188.7266,56094,21.19168895068991,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,orphan-designations,binary,0,0.8725806451612904,232.9331,3083,75.55403827440804,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,orphan-designations,binary,1,0.8810915916118666,232.7455,3083,75.49318845280571,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,orphan-designations,binary,2,0.874255167626723,233.056,3083,75.59390204346417,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,osha-accidents,binary,0,0.6019274934383201,671.1035,4847,138.45749948421704,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,osha-accidents,binary,1,0.5899671916010499,670.9112,4847,138.4178254590468,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,osha-accidents,binary,2,0.555781124709161,670.5795,4847,138.34939137610894,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,0,0.921130063635432,384.0927,3056,125.68478403141361,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,1,0.8919642922149793,384.2505,3056,125.73642015706807,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,2,0.9195946992571687,384.3363,3056,125.76449607329843,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,prepaid-financial-product,binary,0,0.9737019984326016,293.55,3336,87.99460431654677,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,prepaid-financial-product,binary,1,0.9704300548589342,293.6455,3336,88.02323141486812,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,prepaid-financial-product,binary,2,0.9708115445272866,293.6468,3336,88.02362110311749,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,ramen-ratings,multiclass,0,0.651625902704445,75.1325,5006,15.008489812225328,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,ramen-ratings,multiclass,1,0.6544504013852703,75.4941,5006,15.08072313224131,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,ramen-ratings,multiclass,2,0.6701507455382473,74.9917,5006,14.98036356372353,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasff_window,multiclass,0,0.9159216470457344,904.6711,25702,35.19847093611393,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasff_window,multiclass,1,0.9117505295475246,905.4071,25702,35.227106839934635,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasff_window,multiclass,2,0.9135664987977488,905.2645,25702,35.22155863356937,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasnf_notification_list,binary,0,0.900015851956192,8861.0318,42186,210.04674062485188,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasnf_notification_list,binary,1,0.8937326169639426,8861.0192,42186,210.04644194756554,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,rasnf_notification_list,binary,2,0.8957876154644753,8860.5542,42186,210.03541933342817,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,tobacco-problem,multiclass,0,0.785733194755847,8.6211,1314,6.560958904109589,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,tobacco-problem,multiclass,1,0.7838259583332495,8.6153,1314,6.556544901065449,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,tobacco-problem,multiclass,2,0.7635402525942189,8.6161,1314,6.557153729071537,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,transmission-lines,multiclass,0,0.8966572643949299,10.4898,75000,0.13986400000000002,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,transmission-lines,multiclass,1,0.8926927793809178,10.9582,75000,0.1461093333333333,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,transmission-lines,multiclass,2,0.8974342536145404,10.7689,75000,0.14358533333333334,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,yelp_business,multiclass,0,0.7329071137936887,11806.1182,75000,157.41490933333336,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,yelp_business,multiclass,1,0.7350307099454705,11805.7903,75000,157.41053733333334,False,False
+llama-3.1-8b-first30+boosticl,LLaMA-3.1-8B · first-30,BoostICL,default,yelp_business,multiclass,2,0.7281701837965096,11805.6735,75000,157.40898,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,animalandveterinary-event,binary,0,0.7308531746031746,9.3161,1345,6.926468401486989,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,animalandveterinary-event,binary,1,0.7461883408071749,9.2786,1345,6.898587360594797,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,animalandveterinary-event,binary,2,0.7776781265570503,8.7553,1345,6.5095167286245355,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,chocolate-bar-ratings,multiclass,0,0.6969045867261867,5.2865,2789,1.8954822517031196,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,chocolate-bar-ratings,multiclass,1,0.6884844569131375,4.7639,2789,1.7081032628182142,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,chocolate-bar-ratings,multiclass,2,0.7045765332855892,5.0209,2789,1.8002509860164935,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cohort-default-rate,binary,0,0.8773208912674084,8.3546,4700,1.7775744680851064,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cohort-default-rate,binary,1,0.8845060512243176,8.5331,4700,1.8155531914893617,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cohort-default-rate,binary,2,0.8536869223294389,8.5389,4700,1.8167872340425533,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cosmetic-event,multiclass,0,0.8429551881415526,20.1415,75000,0.26855333333333337,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cosmetic-event,multiclass,1,0.8444515320123198,21.1939,75000,0.28258533333333336,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,cosmetic-event,multiclass,2,0.8437956303586258,19.8615,75000,0.26482,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-classification,multiclass,0,0.9191858556998764,5.7709,6522,0.8848359398957376,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-classification,multiclass,1,0.930685599566193,5.884,6522,0.9021772462434836,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-classification,multiclass,2,0.9105119327031144,5.2165,6522,0.7998313400797301,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-covid19serology,binary,0,0.856647052303848,2.8933,13420,0.21559612518628912,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-covid19serology,binary,1,0.8379190961180853,3.6007,13420,0.26830849478390456,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-covid19serology,binary,2,0.8546813030090762,3.429,13420,0.25551415797317434,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-pma,binary,0,0.9759538968842302,23.5427,54636,0.43090087122044074,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-pma,binary,1,0.9754165160157175,23.7984,54636,0.43558093564682626,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,device-pma,binary,2,0.9772725405340488,26.6995,54636,0.4886796251555751,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-drugsfda,binary,0,0.8995320997059543,34.5744,27075,1.2769861495844874,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-drugsfda,binary,1,0.9036533728216978,33.6288,27075,1.2420609418282549,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-drugsfda,binary,2,0.8981029526638153,33.8811,27075,1.2513795013850417,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-enforcement,multiclass,0,0.8608175819041887,33.2063,4504,7.372624333925399,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-enforcement,multiclass,1,0.8571909131202942,32.051,4504,7.116119005328597,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-enforcement,multiclass,2,0.8658228784338249,33.1222,4504,7.353952042628774,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-ndc,multiclass,0,0.9500733960841784,2.8801,583,4.940137221269297,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-ndc,multiclass,1,0.981896044036519,4.2755,583,7.333619210977702,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-ndc,multiclass,2,0.9796513250915851,2.9617,583,5.080102915951973,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-shortages,multiclass,0,0.8602653400591406,5.4487,1180,4.617542372881355,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-shortages,multiclass,1,0.861520211425335,6.3625,1180,5.391949152542373,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,drug-shortages,multiclass,2,0.8471374288408787,5.2026,1180,4.408983050847458,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,financial-product-complaint,multiclass,0,0.8699528930084043,31.8434,75000,0.42457866666666666,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,financial-product-complaint,multiclass,1,0.8608594902726758,25.3133,75000,0.3375106666666667,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,financial-product-complaint,multiclass,2,0.8792251668423899,26.9848,75000,0.35979733333333336,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-enforcement,multiclass,0,0.7907184185589142,21.1365,7654,2.761497256336556,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-enforcement,multiclass,1,0.7798929449597534,26.5649,7654,3.4707211915338387,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-enforcement,multiclass,2,0.7748746092378885,19.1494,7654,2.501881369218709,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-event,multiclass,0,0.7421756588065866,18.0418,23713,0.7608400455446379,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-event,multiclass,1,0.7382323527536738,18.5435,23713,0.7819972167165691,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,food-event,multiclass,2,0.7316570588959772,18.7894,23713,0.7923670560452073,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-earthquake-locations,multiclass,0,0.8694008197524311,14.4424,3998,3.6124062031015507,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-earthquake-locations,multiclass,1,0.8675753838311118,13.6547,3998,3.415382691345673,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-earthquake-locations,multiclass,2,0.858012723977001,15.2113,3998,3.804727363681841,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-volcanic-locations,multiclass,0,0.7645628923549708,2.0301,603,3.3666666666666667,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-volcanic-locations,multiclass,1,0.8260358801143852,1.7146,603,2.8434494195688225,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,historical-volcanic-locations,multiclass,2,0.7753671868905203,1.7703,603,2.935820895522388,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,hypertension-control-wide,binary,0,0.6130402579295923,13.4999,1363,9.90454878943507,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,hypertension-control-wide,binary,1,0.6389254385964913,14.1654,1363,10.392809977989728,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,hypertension-control-wide,binary,2,0.676851791139379,14.3228,1363,10.508290535583273,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,kickstarter-projects,binary,0,0.903338744866002,48.5867,75000,0.6478226666666667,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,kickstarter-projects,binary,1,0.9039727752171356,46.8901,75000,0.6252013333333333,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,kickstarter-projects,binary,2,0.8969747032959108,50.1756,75000,0.669008,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,lending-club-loan,binary,0,0.7083276523428016,41.7569,38577,1.0824299453041968,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,lending-club-loan,binary,1,0.71417401325988,43.8427,38577,1.1364984317080125,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,lending-club-loan,binary,2,0.7170540942612027,42.7084,38577,1.1070949011068771,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,medicines,binary,0,0.8047577047462005,18.3135,2559,7.156506447831185,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,medicines,binary,1,0.8106888573583362,16.9738,2559,6.632981633450567,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,medicines,binary,2,0.8074945783901006,16.1375,2559,6.306174286830793,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,michelin-ratings,multiclass,0,0.8576674710218078,25.3385,18839,1.3450023886618185,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,michelin-ratings,multiclass,1,0.857253076228719,27.4463,18839,1.4568873082435374,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,michelin-ratings,multiclass,2,0.851796430040911,31.3762,18839,1.6654917989277562,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,mobile-home-parks,multiclass,0,0.8659693397570415,35.6058,56094,0.6347523799336827,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,mobile-home-parks,multiclass,1,0.8681385052139294,36.9904,56094,0.6594359468035798,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,mobile-home-parks,multiclass,2,0.8636476989922107,36.7006,56094,0.6542696188540664,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,orphan-designations,binary,0,0.8681822266151495,6.8418,3083,2.2192020759000974,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,orphan-designations,binary,1,0.8830720481070888,6.3251,3083,2.0516055789815115,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,orphan-designations,binary,2,0.8721367336452388,5.4974,3083,1.783133311709374,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,osha-accidents,binary,0,0.553384186351706,15.3869,4847,3.1745203218485663,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,osha-accidents,binary,1,0.5574081364829395,14.211,4847,2.9319166494739015,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,osha-accidents,binary,2,0.5447037713774927,14.3504,4847,2.9606767072415927,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,paediatric-investigation-plan,multiclass,0,0.922883400481274,10.8416,3056,3.5476439790575918,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,paediatric-investigation-plan,multiclass,1,0.8941521706694464,10.1879,3056,3.333736910994765,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,paediatric-investigation-plan,multiclass,2,0.9224854616768384,11.3649,3056,3.718880890052356,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,prepaid-financial-product,binary,0,0.9708708855799374,6.8023,3336,2.039058752997602,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,prepaid-financial-product,binary,1,0.968426724137931,7.2443,3336,2.171552757793765,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,prepaid-financial-product,binary,2,0.9670274941774452,7.0192,3336,2.1040767386091126,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,ramen-ratings,multiclass,0,0.6570888144604167,3.5094,5006,0.701038753495805,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,ramen-ratings,multiclass,1,0.6460833152151314,3.3289,5006,0.664982021574111,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,ramen-ratings,multiclass,2,0.6538818774010023,3.0447,5006,0.6082101478226128,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasff_window,multiclass,0,0.9131397353529536,14.2546,25702,0.5546105361450471,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasff_window,multiclass,1,0.9121878145822964,14.4498,25702,0.5622052758540191,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasff_window,multiclass,2,0.911523128770087,14.1483,25702,0.5504746712318108,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasnf_notification_list,binary,0,0.8961433418088283,105.5737,42186,2.502576684208031,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasnf_notification_list,binary,1,0.8893030841228075,101.2589,42186,2.40029630683165,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,rasnf_notification_list,binary,2,0.896130770933335,102.585,42186,2.4317309059877683,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,tobacco-problem,multiclass,0,0.7621144629376344,1.3423,1314,1.0215372907153728,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,tobacco-problem,multiclass,1,0.7802453154142824,2.0145,1314,1.5331050228310503,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,tobacco-problem,multiclass,2,0.7397863768458847,1.6175,1314,1.2309741248097412,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,transmission-lines,multiclass,0,0.8943737255916883,6.1152,75000,0.081536,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,transmission-lines,multiclass,1,0.8917615537108393,5.6711,75000,0.07561466666666666,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,transmission-lines,multiclass,2,0.8959797018538009,5.5607,75000,0.07414266666666666,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,yelp_business,multiclass,0,0.7390978532570226,104.0377,75000,1.3871693333333333,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,yelp_business,multiclass,1,0.7406389480902005,104.2523,75000,1.3900306666666666,False,False
+minilm-l6-v2-pca30+boosticl,MiniLM-L6-v2 · PCA-30,BoostICL,default,yelp_business,multiclass,2,0.7374870681347457,104.6744,75000,1.3956586666666666,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,animalandveterinary-event,binary,0,0.7817063492063494,644.2561,1345,479.0008178438661,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,animalandveterinary-event,binary,1,0.7647633283507723,644.2399,1345,478.9887732342007,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,animalandveterinary-event,binary,2,0.7585450921773791,644.7598,1345,479.37531598513016,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,0,0.6827483395309762,72.019,2789,25.82251703119398,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,1,0.7018008813577635,71.6574,2789,25.692864826102543,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,chocolate-bar-ratings,multiclass,2,0.7045608590237455,71.672,2789,25.69809967730369,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cohort-default-rate,binary,0,0.8794914785396943,208.1417,4700,44.28546808510638,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cohort-default-rate,binary,1,0.8750379960596679,207.9351,4700,44.24151063829787,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cohort-default-rate,binary,2,0.8513056202119725,207.9395,4700,44.242446808510635,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cosmetic-event,multiclass,0,0.8433525695745251,1081.9662,75000,14.426216,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cosmetic-event,multiclass,1,0.8431563485355773,1081.8105,75000,14.42414,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,cosmetic-event,multiclass,2,0.8432607388118699,1082.1196,75000,14.428261333333333,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-classification,multiclass,0,0.9215618034372324,259.0788,6522,39.723827046918124,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-classification,multiclass,1,0.9288040563395512,258.586,6522,39.64826740263723,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-classification,multiclass,2,0.915032406485684,258.8852,6522,39.69414290095063,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-covid19serology,binary,0,0.8577609398772759,8.4423,13420,0.6290834575260804,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-covid19serology,binary,1,0.8532043561302808,8.434,13420,0.6284649776453054,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-covid19serology,binary,2,0.8716619715470714,8.6917,13420,0.647667660208644,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-pma,binary,0,0.9760471081639353,904.0065,54636,16.54598616296947,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-pma,binary,1,0.9751687963272404,900.4825,54636,16.48148656563438,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,device-pma,binary,2,0.9776617565889196,903.2493,54636,16.532127168899624,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-drugsfda,binary,0,0.9046756354407874,6684.5513,27075,246.8901680517082,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-drugsfda,binary,1,0.910162912150697,6685.1478,27075,246.91219944598336,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-drugsfda,binary,2,0.9032371746364126,6684.3231,27075,246.88173961218834,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-enforcement,multiclass,0,0.8378875524675751,1862.9933,4504,413.63083925399644,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-enforcement,multiclass,1,0.8263934005956965,1862.3083,4504,413.4787522202487,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-enforcement,multiclass,2,0.8501731549569654,1863.4311,4504,413.72804174067494,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-ndc,multiclass,0,0.9756072646194274,235.0613,583,403.1926243567753,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-ndc,multiclass,1,0.983215124851914,234.9393,583,402.9833619210978,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-ndc,multiclass,2,0.9835035993570244,234.9012,583,402.9180102915952,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-shortages,multiclass,0,0.8586171514977821,443.0066,1180,375.4293220338983,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-shortages,multiclass,1,0.8718814627782964,443.4083,1180,375.76974576271186,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,drug-shortages,multiclass,2,0.8467245956795884,443.0851,1180,375.4958474576272,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,0,0.8612883397855934,3358.3459,75000,44.777945333333335,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,1,0.8609475138428841,3358.9304,75000,44.785738666666674,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,financial-product-complaint,multiclass,2,0.8744761408673167,3357.8843,75000,44.771790666666675,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-enforcement,multiclass,0,0.7703622730986887,2543.3175,7654,332.2860595766919,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-enforcement,multiclass,1,0.759058572315168,2543.0841,7654,332.255565717272,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-enforcement,multiclass,2,0.7587079703123895,2542.5615,7654,332.1872876927097,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-event,multiclass,0,0.7353681606525683,2526.7436,23713,106.55520600514484,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-event,multiclass,1,0.7277927855769487,2526.4671,23713,106.54354573440727,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,food-event,multiclass,2,0.7210592849789449,2526.9615,23713,106.56439505756336,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,0,0.8645423455998751,1509.4841,3998,377.5598049024512,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,1,0.8555699956943276,1509.4544,3998,377.55237618809406,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-earthquake-locations,multiclass,2,0.8617740439143861,1509.0693,3998,377.4560530265133,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,0,0.7979063360676144,85.1297,603,141.17694859038144,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,1,0.830866005325154,85.1276,603,141.17346600331675,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,historical-volcanic-locations,multiclass,2,0.7680939945976445,85.1494,603,141.20961857379768,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,hypertension-control-wide,binary,0,0.6622734402230743,149.1419,1363,109.42179016874542,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,hypertension-control-wide,binary,1,0.650921052631579,149.3057,1363,109.5419662509171,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,hypertension-control-wide,binary,2,0.6987738508950233,149.1376,1363,109.41863536316947,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,kickstarter-projects,binary,0,0.9035779133652816,4287.6226,75000,57.16830133333333,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,kickstarter-projects,binary,1,0.9043962464262876,4285.377,75000,57.138360000000006,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,kickstarter-projects,binary,2,0.8954149023722808,4287.3766,75000,57.16502133333333,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,lending-club-loan,binary,0,0.7130862102452051,4764.3657,38577,123.50275293568707,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,lending-club-loan,binary,1,0.71222122306872,4764.0479,38577,123.49451486637115,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,lending-club-loan,binary,2,0.7213167636279134,4764.5813,38577,123.50834175804236,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,medicines,binary,0,0.8043486597384667,507.7898,2559,198.43290347792106,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,medicines,binary,1,0.8021436514936534,507.7861,2559,198.4314576006252,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,medicines,binary,2,0.8060403112641917,507.9358,2559,198.48995701445875,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,michelin-ratings,multiclass,0,0.8609725600694629,1907.2494,18839,101.23941822814373,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,michelin-ratings,multiclass,1,0.8680198620415128,1905.8341,18839,101.1642921598811,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,michelin-ratings,multiclass,2,0.8581131146068179,1906.9241,18839,101.22215085726418,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,0,0.865047401115603,1515.8876,56094,27.02405961421899,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,1,0.8679611526653996,1514.9473,56094,27.007296680571898,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,mobile-home-parks,multiclass,2,0.8635785565246997,1515.1461,56094,27.01084073162905,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,orphan-designations,binary,0,0.8682630964147723,249.1235,3083,80.8055465455725,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,orphan-designations,binary,1,0.8725531234949656,249.1279,3083,80.8069737268894,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,orphan-designations,binary,2,0.8725874642795972,249.2161,3083,80.83558222510543,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,osha-accidents,binary,0,0.5898047900262468,660.9732,4847,136.36748504229422,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,osha-accidents,binary,1,0.5626427165354331,661.0427,4847,136.38182380854136,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,osha-accidents,binary,2,0.5664616552521919,660.972,4847,136.3672374664741,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,0,0.9128139684520354,464.1137,3056,151.86966623036648,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,1,0.8871419120065116,464.2476,3056,151.9134816753927,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,paediatric-investigation-plan,multiclass,2,0.9294722296291414,464.2985,3056,151.93013743455498,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,prepaid-financial-product,binary,0,0.969171238244514,343.8143,3336,103.06184052757794,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,prepaid-financial-product,binary,1,0.9681132445141066,343.9383,3336,103.09901079136692,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,prepaid-financial-product,binary,2,0.9649572524376608,343.5318,3336,102.97715827338129,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,ramen-ratings,multiclass,0,0.6554634906647411,72.8049,5006,14.543527766679984,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,ramen-ratings,multiclass,1,0.662481960900129,72.3282,5006,14.448302037554933,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,ramen-ratings,multiclass,2,0.6666139890848267,72.0936,5006,14.401438274071113,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasff_window,multiclass,0,0.9148460535909572,925.7204,25702,36.017446113142945,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasff_window,multiclass,1,0.9132562676345488,925.6109,25702,36.01318574430005,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasff_window,multiclass,2,0.9140107642168004,925.8346,25702,36.02188934713252,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasnf_notification_list,binary,0,0.898452236643704,11514.6713,42186,272.95006163182103,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasnf_notification_list,binary,1,0.8902691031250924,11513.2103,42186,272.9154292893377,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,rasnf_notification_list,binary,2,0.8930930384324356,11512.3125,42186,272.8941473474613,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,tobacco-problem,multiclass,0,0.7890981295021744,8.6488,1314,6.582039573820396,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,tobacco-problem,multiclass,1,0.7770774049797272,8.6836,1314,6.608523592085236,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,tobacco-problem,multiclass,2,0.7687965532096981,8.7135,1314,6.6312785388127855,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,transmission-lines,multiclass,0,0.8971881413755645,11.1761,75000,0.14901466666666666,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,transmission-lines,multiclass,1,0.891650351349765,11.8322,75000,0.1577626666666667,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,transmission-lines,multiclass,2,0.8981847488038422,11.541,75000,0.15388000000000002,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,yelp_business,multiclass,0,0.7389641826774693,12709.2323,75000,169.45643066666665,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,yelp_business,multiclass,1,0.7431801230389956,12709.7092,75000,169.46278933333335,False,False
+qwen-3-8b-first30+boosticl,Qwen-3-8B · first-30,BoostICL,default,yelp_business,multiclass,2,0.7380391362784274,12709.1473,75000,169.45529733333333,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,animalandveterinary-event,binary,0,0.7683333333333333,3.5838,1345,2.66453531598513,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,animalandveterinary-event,binary,1,0.773034379671151,4.3031,1345,3.199330855018587,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,animalandveterinary-event,binary,2,0.7886796213253612,3.3822,1345,2.514646840148699,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,chocolate-bar-ratings,multiclass,0,0.6832605268677379,2.4818,2789,0.8898529939046252,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,chocolate-bar-ratings,multiclass,1,0.6989403602495343,2.2423,2789,0.8039799211186806,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,chocolate-bar-ratings,multiclass,2,0.7171468533045519,2.5862,2789,0.9272857655073502,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cohort-default-rate,binary,0,0.8663014209019932,3.4862,4700,0.7417446808510639,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cohort-default-rate,binary,1,0.8847227694905713,3.0481,4700,0.648531914893617,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cohort-default-rate,binary,2,0.8645962803100495,2.9669,4700,0.6312553191489362,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cosmetic-event,multiclass,0,0.848849807195073,12.8947,75000,0.17192933333333335,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cosmetic-event,multiclass,1,0.8471326319171396,13.4466,75000,0.179288,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,cosmetic-event,multiclass,2,0.8460471518275513,11.3277,75000,0.151036,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-classification,multiclass,0,0.9259833324767772,2.8495,6522,0.43690585709904933,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-classification,multiclass,1,0.923490347793276,2.5711,6522,0.39421956455075124,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-classification,multiclass,2,0.9184633045523616,2.569,6522,0.3938975774302361,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-covid19serology,binary,0,0.8537308432496701,2.8129,13420,0.20960506706408344,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-covid19serology,binary,1,0.8522176250926005,2.8914,13420,0.21545454545454545,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-covid19serology,binary,2,0.8723642236926318,3.9453,13420,0.2939865871833085,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-pma,binary,0,0.9774482997432482,49.6125,54636,0.908055128486712,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-pma,binary,1,0.9766426750845152,50.9692,54636,0.9328867413427044,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,device-pma,binary,2,0.9777959835832604,54.8553,54636,1.0040138370305294,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-drugsfda,binary,0,0.9110075687016702,25.875,27075,0.9556786703601108,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-drugsfda,binary,1,0.913761484330837,26.3132,27075,0.9718633425669435,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-drugsfda,binary,2,0.9068760753222064,23.9808,27075,0.8857174515235456,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-enforcement,multiclass,0,0.867092233461109,13.9631,4504,3.1001554174067496,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-enforcement,multiclass,1,0.8581350142103634,15.0286,4504,3.3367229129662523,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-enforcement,multiclass,2,0.8801924685041932,13.0827,4504,2.904684724689165,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-ndc,multiclass,0,0.9699719592288542,4.0121,583,6.881818181818183,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-ndc,multiclass,1,0.9810560860602088,4.0754,583,6.990394511149228,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-ndc,multiclass,2,0.9793585425474048,4.7402,583,8.130703259005145,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-shortages,multiclass,0,0.8600988470476771,2.8915,1180,2.4504237288135595,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-shortages,multiclass,1,0.8670071862590351,3.21,1180,2.7203389830508473,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,drug-shortages,multiclass,2,0.8496963025739547,3.0355,1180,2.572457627118644,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,financial-product-complaint,multiclass,0,0.8657690861949738,27.352,75000,0.36469333333333337,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,financial-product-complaint,multiclass,1,0.8665001256523824,28.2751,75000,0.3770013333333333,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,financial-product-complaint,multiclass,2,0.8819822672948423,27.5311,75000,0.3670813333333333,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-enforcement,multiclass,0,0.7998232696762919,9.2704,7654,1.2111836948001047,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-enforcement,multiclass,1,0.7843938107455487,8.7042,7654,1.1372093023255814,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-enforcement,multiclass,2,0.778498384736157,9.7295,7654,1.271165403710478,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-event,multiclass,0,0.7407563544790525,7.0063,23713,0.2954624045882006,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-event,multiclass,1,0.7389637283651203,9.0234,23713,0.3805254501750095,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,food-event,multiclass,2,0.7274925050077167,6.4738,23713,0.2730063678151225,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-earthquake-locations,multiclass,0,0.8714385300406621,7.8863,3998,1.9725612806403203,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-earthquake-locations,multiclass,1,0.8668244025860438,6.671,3998,1.668584292146073,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-earthquake-locations,multiclass,2,0.8758052157329963,5.8387,3998,1.4604052026013006,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-volcanic-locations,multiclass,0,0.8280595689866896,2.6892,603,4.459701492537314,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-volcanic-locations,multiclass,1,0.8393952610864163,2.0854,603,3.4583747927031507,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,historical-volcanic-locations,multiclass,2,0.7701278470274706,2.1423,603,3.5527363184079603,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,hypertension-control-wide,binary,0,0.6436476124085047,4.6268,1363,3.3945707997065298,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,hypertension-control-wide,binary,1,0.6263377192982456,5.6983,1363,4.180704328686721,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,hypertension-control-wide,binary,2,0.6256201779118309,4.1402,1363,3.0375641966250915,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,kickstarter-projects,binary,0,0.9020132604224628,13.9567,75000,0.18608933333333333,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,kickstarter-projects,binary,1,0.900821843898755,11.5192,75000,0.15358933333333333,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,kickstarter-projects,binary,2,0.8969326426527038,14.8466,75000,0.19795466666666667,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,lending-club-loan,binary,0,0.711552974022821,22.0277,38577,0.5710060398683153,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,lending-club-loan,binary,1,0.7177200294232586,19.7975,38577,0.5131943904398995,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,lending-club-loan,binary,2,0.721905432644791,21.9468,38577,0.5689089353760013,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,medicines,binary,0,0.8505579629558613,6.1121,2559,2.3884720593982025,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,medicines,binary,1,0.8319208497910037,5.3192,2559,2.0786244626807346,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,medicines,binary,2,0.8334481438959049,5.8935,2559,2.303048065650645,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,michelin-ratings,multiclass,0,0.858082951137448,12.1138,18839,0.6430171452837199,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,michelin-ratings,multiclass,1,0.8574458507281925,12.748,18839,0.6766813525134031,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,michelin-ratings,multiclass,2,0.8448723675784734,14.0656,18839,0.7466213705610701,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,mobile-home-parks,multiclass,0,0.8661123736058363,15.5596,56094,0.27738439048739616,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,mobile-home-parks,multiclass,1,0.8679641497025341,15.7938,56094,0.28155952508289656,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,mobile-home-parks,multiclass,2,0.8634197846336008,13.6265,56094,0.24292259421685028,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,orphan-designations,binary,0,0.8774193548387096,3.5247,3083,1.14326954265326,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,orphan-designations,binary,1,0.8845618915159944,2.7317,3083,0.8860525462212131,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,orphan-designations,binary,2,0.8820708368264957,3.5187,3083,1.1413233863120336,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,osha-accidents,binary,0,0.6029363517060367,3.7837,4847,0.7806271920775738,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,osha-accidents,binary,1,0.5716978346456693,4.4395,4847,0.9159273777594388,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,osha-accidents,binary,2,0.5952070708398511,4.4388,4847,0.9157829585310501,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,paediatric-investigation-plan,multiclass,0,0.9107259657162248,5.411,3056,1.7706151832460733,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,paediatric-investigation-plan,multiclass,1,0.8928559508320923,4.8539,3056,1.5883180628272253,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,paediatric-investigation-plan,multiclass,2,0.9260875105796872,4.8595,3056,1.5901505235602094,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,prepaid-financial-product,binary,0,0.9715811128526646,3.5218,3336,1.0556954436450838,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,prepaid-financial-product,binary,1,0.9683483542319749,3.8439,3336,1.1522482014388489,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,prepaid-financial-product,binary,2,0.9699277856713882,3.6958,3336,1.1078537170263791,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,ramen-ratings,multiclass,0,0.6387191327256383,1.3041,5006,0.2605073911306432,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,ramen-ratings,multiclass,1,0.6741587806868656,1.4799,5006,0.2956252497003595,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,ramen-ratings,multiclass,2,0.6554486427573828,1.5141,5006,0.3024570515381542,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasff_window,multiclass,0,0.9154390559500684,8.9834,25702,0.34952143802038754,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasff_window,multiclass,1,0.9110045942355256,9.9419,25702,0.38681425569994554,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasff_window,multiclass,2,0.9099654040358506,10.1503,25702,0.39492257411874565,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasnf_notification_list,binary,0,0.8969295513196853,41.5531,42186,0.9849973924998816,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasnf_notification_list,binary,1,0.8942241727945058,47.0675,42186,1.1157137438960791,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,rasnf_notification_list,binary,2,0.8985251496364577,46.6913,42186,1.1067960934907315,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,tobacco-problem,multiclass,0,0.7787503953619809,0.3367,1314,0.2562404870624049,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,tobacco-problem,multiclass,1,0.7756542319739693,0.5003,1314,0.3807458143074581,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,tobacco-problem,multiclass,2,0.7579679029820824,0.4816,1314,0.36651445966514457,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,transmission-lines,multiclass,0,0.8957208421935602,4.5657,75000,0.060876,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,transmission-lines,multiclass,1,0.8917364323937299,4.3608,75000,0.058144,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,transmission-lines,multiclass,2,0.8963739306858113,3.4521,75000,0.046028,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,yelp_business,multiclass,0,0.7383915739793978,41.4595,75000,0.5527933333333334,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,yelp_business,multiclass,1,0.7412479235833813,44.7176,75000,0.5962346666666666,False,False
+tfidf+boosticl,Tf-Idf,BoostICL,default,yelp_business,multiclass,2,0.7350829409321781,43.0306,75000,0.5737413333333334,False,False
 catboost,,CatBoost,default,aca-federal-upper-limits-wide,regression,0,0.5565540028552287,3.8579,1976,1.9523785425101212,False,False
 catboost,,CatBoost,default,aca-federal-upper-limits-wide,regression,1,0.5849953388249497,1.6177,1976,0.8186740890688259,False,False
 catboost,,CatBoost,default,aca-federal-upper-limits-wide,regression,2,0.5586464446295349,3.615,1976,1.8294534412955468,False,False

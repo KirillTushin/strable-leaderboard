@@ -1,7 +1,11 @@
 {
- "version": "v0.1.36",
- "built": "2026-12-27",
+ "version": "v0.1.37",
+ "built": "2026-12-28",
  "history": [
+  {
+   "version": "v0.1.37",
+   "note": "Added BoostICL 0.4.1"
+  },
   {
    "version": "v0.1.36",
    "note": "Added EXAONE Tabular 1.0; partial runs show why folds are missing"
@@ -152,6 +156,74 @@
   }
  ],
  "pipelines": [
+  {
+   "id": "llama-3.1-8b-first30+boosticl",
+   "enc": "LLaMA-3.1-8B · first-30",
+   "lrn": "BoostICL",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40",
+   "both": null,
+   "reg": null,
+   "clf": [
+    0.8556,
+    88.4183,
+    96,
+    96,
+    0.8279
+   ]
+  },
+  {
+   "id": "minilm-l6-v2-pca30+boosticl",
+   "enc": "MiniLM-L6-v2 · PCA-30",
+   "lrn": "BoostICL",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40",
+   "both": null,
+   "reg": null,
+   "clf": [
+    0.8578,
+    1.6868,
+    96,
+    96,
+    0.8278
+   ]
+  },
+  {
+   "id": "qwen-3-8b-first30+boosticl",
+   "enc": "Qwen-3-8B · first-30",
+   "lrn": "BoostICL",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40",
+   "both": null,
+   "reg": null,
+   "clf": [
+    0.8584,
+    104.8213,
+    96,
+    96,
+    0.83
+   ]
+  },
+  {
+   "id": "tfidf+boosticl",
+   "enc": "Tf-Idf",
+   "lrn": "BoostICL",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40",
+   "both": null,
+   "reg": null,
+   "clf": [
+    0.864,
+    0.8859,
+    96,
+    96,
+    0.8336
+   ]
+  },
   {
    "id": "catboost",
    "enc": "",
