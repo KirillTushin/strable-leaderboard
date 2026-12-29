@@ -62,7 +62,7 @@ def test_tile_selection():
     assert PAPER["learners"]["tabpfn-4"] == "TabPFN-4"  # on Prior Labs' API, Dec 2026, on the five TILE encoders
     assert PAPER["learners"]["inpriora"] == "Inpriora"  # one more TILE learner, Nov 2026, on the five TILE encoders
     case = [p for p in rows if p["encoder"] == "case"]  # CASE at its pinned commit, next to skrub's TableVectorizer
-    assert PAPER["encoders"]["case"] == "CASE after TableVectorizer" and len(case) == 8
+    assert PAPER["encoders"]["case"] == "CASE" and len(case) == 8
     assert all(p["where"] == {"model": "case-f0bbd5a-h100-tv", "raw_text_card": "all"} and p["date"] == "2026-12"
                and p["encoder_gpu"] == "case_gpu" for p in case)  # CASE on an H100, its learners on A40
     lighttar = [p for p in rows if p["encoder"] == "lighttar"]  # LightTAR alone, at its package defaults

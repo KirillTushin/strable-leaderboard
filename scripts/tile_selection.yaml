@@ -96,7 +96,7 @@ encoders:  # encoder id -> display name
   tile-gemma-12b: TILE-Gemma3-12B
   tile-1b: TILE-Llama3.2-1B
   tile-gemma-1b: TILE-Gemma3-1B
-  case: CASE after TableVectorizer
+  case: CASE
   lighttar: LightTAR
 
 settings: &tile  # TILE's default settings, the same for every learner
@@ -199,7 +199,7 @@ pipelines:
     num-str_tabvec_causilo: {model: causilo, encoder: tfidf, variant: default, date: "2026-09", hardware: NVIDIA H100 80GB HBM3}
     num-str_tabvec_kumo_small: {model: kumo-tabular-small, encoder: tfidf, variant: default}
     num-str_tabvec_kumo_medium: {model: kumo-tabular-medium, encoder: tfidf, variant: default}
-  strable_case.csv:  # CASE after TableVectorizer + TILE's 8 learners
+  strable_case.csv:  # CASE (after skrub's TableVectorizer) + TILE's 8 learners
     case_tabpfn: {model: tabpfn-2.5, encoder: case, variant: default, date: "2026-12", encoder_gpu: case_gpu, where: {model: case-f0bbd5a-h100-tv, raw_text_card: all}}
     case_tabicl: {model: tabicl-v2, encoder: case, variant: default, date: "2026-12", encoder_gpu: case_gpu, where: {model: case-f0bbd5a-h100-tv, raw_text_card: all}}
     case_tabpfn3: {model: tabpfn-3, encoder: case, variant: default, date: "2026-12", encoder_gpu: case_gpu, where: {model: case-f0bbd5a-h100-tv, raw_text_card: all}}
